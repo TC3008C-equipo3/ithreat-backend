@@ -1,0 +1,5 @@
+{
+  "company": "Lyft",
+  "excluded_platforms": ["windows"],
+  "notes": "Supuesto del equipo: entorno Apple (iOS/macOS) y Linux en AWS; Windows marginal. No confirmado en fuentes públicas."
+}

@@ -1,0 +1,11 @@
+nombre,arquitectura,tecnologia,tipo,ambiente,criticidad,expuesto_internet,responsable,custodio,hostname,nueva_tecnologia
+ALB Nginx,Transporte,Nginx 1.24.0,Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,
+EKS Cluster,Transporte,Kubernetes 1.28.0,Cómputo,PRD,Critical,false,Plataforma/SRE,Plataforma/SRE,,
+Envoy Proxy,Transporte,Envoy 1.28.0,Red,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
+Matching Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
+RDS PostgreSQL,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Datos,Equipo Datos,,
+ElastiCache Redis,Transporte,Redis 7.2.0,Caché,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
+Amazon MSK,Transporte,Apache Kafka 3.4.0,Mensajería,PRD,High,false,Equipo Datos,Plataforma/SRE,,
+Hosts Ubuntu,Transporte,Ubuntu Linux 22.04,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
+Spark Analytics,Analítica,Apache Spark 3.5.0,Cómputo,PRD,Medium,false,Equipo Datos,Equipo Datos,,
+Route 53,Transporte,Route 53 (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,sí

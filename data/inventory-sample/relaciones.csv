@@ -1,0 +1,8 @@
+origen,destino,tipo,puerto_protocolo,descripcion
+Route 53,ALB Nginx,network_traffic,TCP 443,Resolución y entrada de tráfico
+ALB Nginx,EKS Cluster,network_traffic,TCP 443,Tráfico hacia el clúster
+EKS Cluster,Envoy Proxy,network_traffic,TCP 8080,Malla de servicios
+Matching Service,RDS PostgreSQL,network_traffic,TCP 5432,Consultas de viajes
+Matching Service,ElastiCache Redis,network_traffic,TCP 6379,Caché de ubicación
+Matching Service,Amazon MSK,data_flow,TCP 9092,Eventos de viajes
+Amazon MSK,Spark Analytics,data_flow,TCP 9092,Eventos hacia analítica

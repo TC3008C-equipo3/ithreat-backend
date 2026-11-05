@@ -1,0 +1,13 @@
+activo,servicio,es_principal
+ALB Nginx,Viajes,true
+EKS Cluster,Viajes,true
+Envoy Proxy,Viajes,true
+Matching Service,Matching,true
+Matching Service,Viajes,false
+RDS PostgreSQL,Viajes,true
+RDS PostgreSQL,Usuarios,false
+ElastiCache Redis,Matching,true
+Amazon MSK,Tracking,true
+Hosts Ubuntu,Viajes,true
+Spark Analytics,Analítica de viajes,true
+Route 53,Viajes,true

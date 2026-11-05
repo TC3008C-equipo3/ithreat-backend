@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/filter1-results.json
+data/known-vulns-by-tech.*
+data/nvd-cpe-cache.json
+data/runs/
+threatintel.dump
+*.log

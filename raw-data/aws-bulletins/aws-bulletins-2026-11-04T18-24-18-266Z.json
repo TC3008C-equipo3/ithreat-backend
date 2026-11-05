@@ -1,0 +1,692 @@
+[
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-137-AWS",
+    "title": "Issue in the Linux kernel virtio-net/TAP networking path affecting KVM-based hypervisors",
+    "cve_ids": [],
+    "impacted_versions": null,
+    "relevance": "alta",
+    "relevant": true,
+    "matched_keywords": [
+      "Linux kernel"
+    ],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-15T19:03:20.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-137-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-162-AWS",
+    "title": "CVE-2026-119085 - Template injection in the publishing component of Virtual Engineering Workbench",
+    "cve_ids": [
+      "CVE-2026-119085"
+    ],
+    "impacted_versions": "All commits before c146486 (PR #31, merged 2026-05-04)",
+    "relevance": "revisar",
+    "relevant": false,
+    "matched_keywords": [
+      "Lambda"
+    ],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-02T17:41:34.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-162-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-132-AWS",
+    "title": "CVE-2026-107783 - Insertion of sensitive information into log file in AWS Tools for PowerShell",
+    "cve_ids": [
+      "CVE-2026-107783"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-09T16:15:39.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-132-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-167-AWS",
+    "title": "CVE-2026-121652 - Stored cross-site scripting (XSS) in AWS Amplify maplibre-gl-js-amplify popup rendering",
+    "cve_ids": [
+      "CVE-2026-121652"
+    ],
+    "impacted_versions": "&lt;= 4.0.2",
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-03T18:54:53.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-167-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-153-AWS",
+    "title": "CVE-2026-118029 - Unverified ownership of the default Athena query result location in AWS SDK for pandas",
+    "cve_ids": [
+      "CVE-2026-118029"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-28T15:40:38.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-153-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-146-AWS",
+    "title": "CVE-2026-115419 - Unintended disclosure of data element to wrong session in Strands Agents SDK A2A Server",
+    "cve_ids": [
+      "CVE-2026-115419"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-22T20:07:12.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-146-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-129-AWS",
+    "title": "CVE-2026-107332 - Insecure default file permissions on cached credentials in AWS Toolkit for Visual Studio Code",
+    "cve_ids": [
+      "CVE-2026-107332"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-08T17:43:09.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-129-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-140-AWS",
+    "title": "CVE-2026-112380 - Missing authorization in the WhatsApp channel in Kiro Crew",
+    "cve_ids": [
+      "CVE-2026-112380"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-20T20:23:08.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-140-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-133-AWS",
+    "title": "CVE-2026-108096: Improper authorization in query resolvers for SQL-backed models in AWS Amplify API Category",
+    "cve_ids": [
+      "CVE-2026-108096"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-09T18:19:40.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-133-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-131-AWS",
+    "title": "CVE-2026-107608: Improper link resolution in asset bundling output handling in aws-cdk-lib",
+    "cve_ids": [
+      "CVE-2026-107608"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-08T19:44:26.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-131-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-159-AWS",
+    "title": "CVE-2026-119117 - Insertion of sensitive information into a log file and process argument list in the Amazon Kinesis Producer Library for Java",
+    "cve_ids": [
+      "CVE-2026-119117"
+    ],
+    "impacted_versions": "- com.amazonaws:amazon-kinesis-producer &lt;= 0.15.12 - oftware.amazon.kinesis:amazon-kinesis-producer &lt; 1.0.8",
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-30T18:18:40.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-159-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-149-AWS",
+    "title": "CVE-2026-115845 - Incomplete validation in the run_script Python sandbox in AWS MCP Server",
+    "cve_ids": [
+      "CVE-2026-115845"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-23T19:09:22.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-149-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-150-AWS",
+    "title": "CVE-2026-111943: eMudhra intermediate CA key recovery in AWS trust bundles",
+    "cve_ids": [
+      "CVE-2026-111943"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-25T03:11:55.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-150-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-127-AWS",
+    "title": "CVE-2026-105812 and CVE-2026-106032: Issue with Bedrock AgentCore Starter Toolkit - Import Agent Code Injection and SSRF",
+    "cve_ids": [
+      "CVE-2026-105812",
+      "CVE-2026-106032"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-06T20:41:24.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-127-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-136-AWS",
+    "title": "CVE-2026-110812 - Deserialization of untrusted data in the Gremlin graph-import path in Amazon Neptune",
+    "cve_ids": [
+      "CVE-2026-110812"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-15T16:41:28.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-136-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-163-AWS",
+    "title": "CVE-2026-120497 - Stored cross-site scripting in the HTML report generator of aidlc-traceability in AWS AI-DLC Workflows",
+    "cve_ids": [
+      "CVE-2026-120497"
+    ],
+    "impacted_versions": "&gt;=0.1.0 AND &lt;commit 96cf0ea (fixed 2026-07-03)",
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-02T19:19:50.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-163-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-128-AWS",
+    "title": "CVE-2026-107352 - Missing authorization checks in Amazon Athena engine version 3 request handling",
+    "cve_ids": [
+      "CVE-2026-107352"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-07T20:19:18.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-128-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-141-AWS",
+    "title": "CVE-2026-112407 - Incorrect privilege assignment in AWS CICD-toolchain-for-serverless-applications",
+    "cve_ids": [
+      "CVE-2026-112407"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-20T20:41:20.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-141-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-154-AWS",
+    "title": "CVE-2026-115415 - Secret masking bypass in the environment tool in Strands Agents Tools",
+    "cve_ids": [
+      "CVE-2026-115415"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-28T19:39:08.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-154-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-145-AWS",
+    "title": "CVE-2026-115414 - OS Command Injection Issue in SAM CLI Terraform Hook",
+    "cve_ids": [
+      "CVE-2026-115414"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-22T18:56:14.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-145-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-158-AWS",
+    "title": "CVE-2026-119086 - Missing type validation in xQueueSelectFromSet in FreeRTOS-Kernel",
+    "cve_ids": [
+      "CVE-2026-119086"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-30T17:39:33.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-158-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-156-AWS",
+    "title": "CVE-2026-119115 - Incorrect authorization in issuer resolution in AWS Private CA Connector for Kubernetes",
+    "cve_ids": [
+      "CVE-2026-119115"
+    ],
+    "impacted_versions": null,
+    "relevance": "revisar",
+    "relevant": false,
+    "matched_keywords": [
+      "Kubernetes"
+    ],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-29T16:58:55.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-156-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-148-AWS",
+    "title": "CVE-2026-115812 and CVE-2026-115813: Issue in Amazon Web Services Multi Model Server",
+    "cve_ids": [
+      "CVE-2026-115812",
+      "CVE-2026-115813"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-23T17:47:47.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-148-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-126-AWS",
+    "title": "CVE-2026-105811 - Authorization bypass through a user-controlled key in the Amazon Q Business Lambda hook sample in QnABot on AWS",
+    "cve_ids": [
+      "CVE-2026-105811"
+    ],
+    "impacted_versions": null,
+    "relevance": "revisar",
+    "relevant": false,
+    "matched_keywords": [
+      "Lambda"
+    ],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-02T21:40:44.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-126-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-151-AWS",
+    "title": "CVE-2026-115418 - SQL injection in the database-query custom resource handlers in Amazon Web Services (AWS)",
+    "cve_ids": [
+      "CVE-2026-115418"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-26T16:50:46.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-151-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-139-AWS",
+    "title": "CVE-2026-102551 & CVE-2026-102552 - Issue with FreeRTOS-Plus-TCP",
+    "cve_ids": [
+      "CVE-2026-102551",
+      "CVE-2026-102552"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-16T17:37:47.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-139-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-164-AWS",
+    "title": "CVE-2026-116635 - Improper limitation of a pathname to a restricted directory in the deployment status component of the AWS Serverless MCP Server",
+    "cve_ids": [
+      "CVE-2026-116635"
+    ],
+    "impacted_versions": "&lt; v0.2.1 of awslabs.aws-serverless-mcp-server",
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-02T21:43:24.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-164-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-135-AWS",
+    "title": "CVE-2026-110310 - RSA PKCS#1 v1.5 padding oracle via legacy envelope key format downgrade in Amazon S3 Encryption Client for .NET",
+    "cve_ids": [
+      "CVE-2026-110310"
+    ],
+    "impacted_versions": null,
+    "relevance": "revisar",
+    "relevant": false,
+    "matched_keywords": [
+      "S3"
+    ],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-14T19:49:20.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-135-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-157-AWS",
+    "title": "CVE-2026-119116 and CVE-2026-119148 - Issues in AWS Nitro Enclaves SDK for C",
+    "cve_ids": [
+      "CVE-2026-119116",
+      "CVE-2026-119148"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-30T16:34:46.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-157-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-142-AWS",
+    "title": "CVE-2026-112408 - Missing bucket ownership verification in Amazon SageMaker Python SDK default_bucket()",
+    "cve_ids": [
+      "CVE-2026-112408"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-21T21:41:25.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-142-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-144-AWS",
+    "title": "CVE-2026-115416 - Incorrect authorization checks in Amazon Athena engine version 3 query processing",
+    "cve_ids": [
+      "CVE-2026-115416"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-22T16:58:02.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-144-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-155-AWS",
+    "title": "CVE-2026-111497: Native Brotli Decoder Remote Code Execution and Memory Disclosure",
+    "cve_ids": [
+      "CVE-2026-111497"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-28T21:58:13.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-155-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-168-AWS",
+    "title": "CVE-2026-119084 - Remote Code Execution via Unsafe Class Loading in Amazon Redshift JDBC Driver Connection Parameters",
+    "cve_ids": [
+      "CVE-2026-119084"
+    ],
+    "impacted_versions": "Amazon Redshift JDBC Driver &lt; 2.3.0",
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-03T21:32:29.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-168-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-152-AWS",
+    "title": "CVE-2026-115413 - AWS API MCP Server OAuth token audience validation bypass",
+    "cve_ids": [
+      "CVE-2026-115413"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-03T18:58:52.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-152-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-161-AWS",
+    "title": "CVE-2026-119301 - Improper neutralization of quoting syntax in Apache Iceberg SQL identifier generation in AWS SDK for pandas",
+    "cve_ids": [
+      "CVE-2026-119301"
+    ],
+    "impacted_versions": "awswrangler &gt;= 3.5.2, &lt; 3.17.1",
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-02T16:40:57.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-161-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-138-AWS",
+    "title": "CVE-2026-109587 & CVE-2026-109588 - Issue with FreeRTOS-Kernel",
+    "cve_ids": [
+      "CVE-2026-109587",
+      "CVE-2026-109588"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-16T17:37:47.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-138-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-165-AWS",
+    "title": "CVE-2026-119922 - Babelfish for PostgreSQL Privilege Escalation",
+    "cve_ids": [
+      "CVE-2026-119922"
+    ],
+    "impacted_versions": null,
+    "relevance": "alta",
+    "relevant": true,
+    "matched_keywords": [
+      "PostgreSQL"
+    ],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-11-03T18:26:54.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-165-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-147-AWS",
+    "title": "CVE-2026-115417 - Memory allocation with excessive size value in the MQTT 3.1.1 compatibility adapter in aws-c-mqtt",
+    "cve_ids": [
+      "CVE-2026-115417"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-22T20:40:51.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-147-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-160-AWS",
+    "title": "CVE-2026-98432 - Linux kernel IPv4 TCP use-after-free Issue",
+    "cve_ids": [
+      "CVE-2026-98432"
+    ],
+    "impacted_versions": null,
+    "relevance": "alta",
+    "relevant": true,
+    "matched_keywords": [
+      "Linux kernel"
+    ],
+    "no_action_phrase": true,
+    "description_empty": false,
+    "published_at": "2026-10-31T05:21:05.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-160-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-134-AWS",
+    "title": "CVE-2026-110248 - Insertion of sensitive information into log files in Amazon SageMaker Python SDK",
+    "cve_ids": [
+      "CVE-2026-110248"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-14T18:38:55.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-134-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-143-AWS",
+    "title": "PHP web runtimes (CVE-2026-109618 and CVE-2026-109619)",
+    "cve_ids": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-21T21:41:25.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-143-aws/"
+  },
+  {
+    "source": "AWS_BULLETIN",
+    "bulletin_id": "2026-130-AWS",
+    "title": "CVE-2026-107322 - OS command injection in Amazon Agent Plugins for AWS databases-on-aws",
+    "cve_ids": [
+      "CVE-2026-107322"
+    ],
+    "impacted_versions": null,
+    "relevance": "baja",
+    "relevant": false,
+    "matched_keywords": [],
+    "no_action_phrase": false,
+    "description_empty": false,
+    "published_at": "2026-10-08T19:54:58.000Z",
+    "link": "https://aws.amazon.com/security/security-bulletins/rss/2026-130-aws/"
+  }
+]

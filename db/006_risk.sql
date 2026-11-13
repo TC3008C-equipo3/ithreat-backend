@@ -121,9 +121,20 @@ WHERE status NOT IN ('Open', 'In progress') AND resolved_at IS NULL;
 --   Abierto  -> días desde que se descubrió hasta hoy
 --   Resolved -> días que tardó en arreglarse
 --   "No longer applies" y "False positive" no cuentan como arreglados, por eso age_days queda vacío
+-- Vistas de 009_notifications.sql que dependen de v_current_risk (se vuelven a crear en 009)
+-- Vistas de 010_risk_views.sql
+DROP VIEW IF EXISTS findings.v_risk_review_queue CASCADE;
+DROP VIEW IF EXISTS findings.v_override_log CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_explanation CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_history CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_matrix CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_distribution CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_before_after CASCADE;
+DROP VIEW IF EXISTS findings.v_notification_candidates CASCADE;
+DROP VIEW IF EXISTS findings.v_finding_context CASCADE;
 DROP VIEW IF EXISTS findings.v_accepted_risks;
 DROP VIEW IF EXISTS findings.v_remediation_metrics;
-DROP VIEW IF EXISTS findings.v_current_risk;
+DROP VIEW IF EXISTS findings.v_current_risk CASCADE; -- arrastra las vistas de 009-011, que se recrean después
 DROP VIEW IF EXISTS findings.v_finding_age;
 
 CREATE VIEW findings.v_finding_age AS

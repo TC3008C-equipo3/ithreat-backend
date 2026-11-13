@@ -254,6 +254,22 @@ function computeRisk(f, cfg, now = new Date()) {
   };
 }
 
+// Huella de un desglose: puntos de cada factor, reglas, controles y verificación.
+// No incluye los días (cambian a diario); los puntos solo cambian al cruzar un tramo.
+function signature(b) {
+  if (!b) return null;
+  // llaves ordenadas: la base de datos reordena las llaves del JSON
+  const pts = (o) => Object.keys(o || {}).sort().map((k) => [k, o[k] && o[k].points]);
+  return JSON.stringify([
+    b.probability && b.probability.points, b.impact && b.impact.points,
+    pts(b.probability && b.probability.factors), pts(b.impact && b.impact.factors),
+    b.probability && b.probability.factors && b.probability.factors.verification && b.probability.factors.verification.value,
+    b.floors || [], b.caps || [],
+    ((b.residual && b.residual.applied) || []).map((c) => `${c.code}:${c.levels}`),
+    ((b.residual && b.residual.ignored) || []).map((c) => c.code),
+  ]);
+}
+
 async function main() {
   const client = await pool.connect();
   try {
@@ -316,7 +332,8 @@ async function main() {
              (score_breakdown ->> 'product')::int AS product,
              (score_breakdown -> 'probability' ->> 'level')::int AS prob,
              (score_breakdown -> 'impact' ->> 'level')::int AS impact,
-             score_breakdown -> 'residual' ->> 'level' AS residual
+             score_breakdown -> 'residual' ->> 'level' AS residual,
+             score_breakdown AS breakdown
       FROM findings.risk_result ORDER BY finding_id, calculated_at DESC, risk_result_id DESC`);
     const prev = new Map(latest.map((r) => [String(r.finding_id), r]));
 
@@ -326,7 +343,10 @@ async function main() {
       const p = prev.get(String(f.finding_id));
       return !p || p.calculated_risk !== r.risk || p.product !== r.product
         || p.prob !== r.breakdown.probability.level || p.impact !== r.breakdown.impact.level
-        || (p.residual || null) !== (r.breakdown.residual ? r.breakdown.residual.level : null);
+        || (p.residual || null) !== (r.breakdown.residual ? r.breakdown.residual.level : null)
+        // Aunque el nivel sea el mismo, si cambió un factor hay que guardar el desglose nuevo
+        // (si no, la explicación que ve el SOC quedaría desactualizada)
+        || signature(p.breakdown) !== signature(r.breakdown);
     });
     const movedLevel = changed.filter(({ f, r }) => {
       const p = prev.get(String(f.finding_id));

@@ -226,23 +226,4 @@ JOIN context.asset a ON a.asset_id = f.asset_id
 JOIN findings.vulnerability v ON v.vulnerability_id = f.vulnerability_id
 LEFT JOIN context.app_user u ON u.user_id = o.overridden_by;
 
--- Lo que el SOC debería mirar (cola de revisión humana)
-CREATE VIEW findings.v_risk_review_queue AS
-SELECT 'Sin plan de tratamiento' AS reason, b.finding_id, b.cve_id, b.asset_name, b.environment, b.after_level AS level,
-       'Es ' || b.after_level || ' y todavía no tiene un tratamiento registrado (mitigar, aceptar, transferir o evitar)' AS detail
-FROM findings.v_risk_before_after b
-WHERE b.status IN ('Open', 'In progress') AND b.after_level IN ('P1', 'P2')
-  AND NOT EXISTS (SELECT 1 FROM findings.risk_treatment t WHERE t.finding_id = b.finding_id AND t.status <> 'Cancelled')
-UNION ALL
-SELECT 'KEV sin confirmar en el escaneo', b.finding_id, b.cve_id, b.asset_name, b.environment, b.after_level,
-       'Está en KEV pero Nessus (con credenciales) no lo detectó: el piso de KEV no se aplicó. Confirmar que de verdad está corregido'
-FROM findings.v_risk_before_after b
-WHERE b.status IN ('Open', 'In progress') AND b.kev_listed AND b.verification = 'Not detected'
-UNION ALL
-SELECT 'Coincidencia por texto sin revisar', NULL::bigint, v.cve_id, a.name, a.environment, NULL,
-       'NVD no trae CPE y el CVE coincide por palabras clave con ' || t.name || ' ' || t.version || '. Confirmar si aplica; mientras tanto no genera hallazgo'
-FROM findings.technology_vulnerability tv
-JOIN context.technology t ON t.technology_id = tv.technology_id
-JOIN findings.vulnerability v ON v.vulnerability_id = tv.vulnerability_id
-JOIN context.asset a ON a.technology_id = t.technology_id AND a.status = 'IN_USE'
-WHERE tv.needs_review AND tv.match_type = 'description';
+-- La cola de revisión (v_risk_review_queue) está en 013_risk_review.sql, porque usa la tabla de revisiones del SOC.

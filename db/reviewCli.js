@@ -1,6 +1,7 @@
 // Revisión humana (SOC): explicar cómo llegó el analizador a un nivel, ver la cola de revisión y corregir.
 //   node --env-file=.env db/reviewCli.js list                     (todos los hallazgos abiertos con su resumen)
 //   node --env-file=.env db/reviewCli.js explain <finding_id>     (texto: por qué cambió; con --detalle agrega la tabla de factores)
+//   node --env-file=.env db/reviewCli.js review <finding_id> agree|disagree ["comentario"] --user=<user_id>   (registra que revisaste el análisis)
 //   node --env-file=.env db/reviewCli.js queue
 //   node --env-file=.env db/reviewCli.js override <finding_id> <P1|P2|P3|P4> "motivo (mín. 10 caracteres)" --user=<user_id>
 //   node --env-file=.env db/reviewCli.js revert <finding_id> ["motivo"] --user=<user_id>   (revoca la corrección: vuelve a mandar el analizador)
@@ -19,6 +20,12 @@ async function explain(id) {
   const h = head.rows[0];
   console.log(`\nHallazgo ${id}: ${h.cve_id} en ${h.asset_name} (${h.environment}, importancia ${h.environment_level})\n`);
   console.log(h.narrative);
+  const rv = await pool.query(`SELECT review_state, reviewed_by_name, reviewed_at, comment FROM findings.v_risk_review_status WHERE finding_id = $1`, [id]);
+  const st = rv.rows[0];
+  if (st) {
+    console.log(`\nRevisión del SOC: ${st.review_state}` +
+      (st.reviewed_by_name ? ` (${st.reviewed_by_name}, ${st.reviewed_at.toISOString().slice(0, 10)}${st.comment ? ': ' + st.comment : ''})` : ''));
+  }
   console.log(`\n${h.review_hint}`);
   if (process.argv.includes('--detalle')) {
     const r = await pool.query(
@@ -30,11 +37,20 @@ async function explain(id) {
 
 async function list() {
   const r = await pool.query(
-    `SELECT ba.finding_id, ba.cve_id, ba.asset_name, ba.environment, n.final_level, n.summary
+    `SELECT ba.finding_id, ba.cve_id, ba.asset_name, ba.environment, n.final_level, n.summary, s.review_state
      FROM findings.v_risk_before_after ba JOIN findings.v_risk_narrative n ON n.finding_id = ba.finding_id
+     JOIN findings.v_risk_review_status s ON s.finding_id = ba.finding_id
      WHERE ba.status IN ('Open', 'In progress') ORDER BY n.final_level, ba.finding_id`);
   if (!r.rowCount) return console.log('No hay hallazgos abiertos.');
-  console.table(r.rows.map((x) => ({ hallazgo: x.finding_id, cve: x.cve_id, activo: x.asset_name, ambiente: x.environment, nivel: x.final_level, resumen: x.summary })));
+  console.table(r.rows.map((x) => ({ hallazgo: x.finding_id, cve: x.cve_id, activo: x.asset_name, ambiente: x.environment, nivel: x.final_level, revisión: x.review_state, resumen: x.summary })));
+}
+
+async function review(id, verdict, comment, user) {
+  if (!['agree', 'disagree'].includes(verdict)) throw new Error('Usa agree (de acuerdo) o disagree (en desacuerdo)');
+  if (!user) throw new Error('Falta --user=<user_id> (quién revisa)');
+  await pool.query(`INSERT INTO findings.risk_review (finding_id, reviewed_by, agrees, comment) VALUES ($1,$2,$3,$4)`,
+    [id, Number(user), verdict === 'agree', comment || null]);
+  console.log(`Hallazgo ${id}: revisión registrada (${verdict === 'agree' ? 'de acuerdo' : 'en desacuerdo'}).`);
 }
 
 async function queue() {
@@ -62,6 +78,7 @@ async function main() {
   if (cmd === 'explain') await explain(Number(a));
   else if (cmd === 'list') await list();
   else if (cmd === 'queue') await queue();
+  else if (cmd === 'review') await review(Number(a), b, c, flag('user'));
   else if (cmd === 'override') await setOverride(Number(a), b, c, flag('user'));
   else if (cmd === 'revert') {
     // revoca la corrección vigente: vuelve a mandar el nivel del analizador (el historial se conserva)
@@ -72,6 +89,6 @@ async function main() {
   } else if (cmd === 'log') {
     const r = await pool.query(`SELECT * FROM findings.v_override_log ${a ? 'WHERE finding_id = $1' : ''} ORDER BY overridden_at DESC`, a ? [Number(a)] : []);
     console.table(r.rows.map((x) => ({ id: x.finding_id, cve: x.cve_id, activo: x.asset_name, de: x.previous_risk, a: x.new_risk, quién: x.overridden_by, cuándo: x.overridden_at.toISOString().slice(0, 16), motivo: x.reason, vigente: x.is_current && !x.revoked ? 'sí' : (x.revoked ? 'revocada' : '') })));
-  } else console.log('Uso: list | explain <id> [--detalle] | queue | override <id> <P1-P4> "motivo" --user=<id> | revert <id> --user=<id> | log [id]');
+  } else console.log('Uso: list | explain <id> [--detalle] | review <id> agree|disagree ["comentario"] --user=<id> | queue | override <id> <P1-P4> "motivo" --user=<id> | revert <id> --user=<id> | log [id]');
 }
 main().catch((e) => { console.error('Error:', e.message); process.exitCode = 1; }).finally(() => pool.end());

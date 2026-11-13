@@ -15,6 +15,7 @@ const EXPORTS = {
   'risk_trace': 'SELECT * FROM findings.v_risk_trace ORDER BY finding_id, step_order',
   'risk_drivers': 'SELECT * FROM findings.v_risk_drivers ORDER BY finding_id, effect, points',
   'risk_narrative': 'SELECT * FROM findings.v_risk_narrative ORDER BY finding_id',
+  'risk_review_status': 'SELECT * FROM findings.v_risk_review_status ORDER BY finding_id',
   'risk_story': 'SELECT * FROM findings.v_risk_story ORDER BY finding_id',
   'risk_explanation': 'SELECT * FROM findings.v_risk_explanation ORDER BY finding_id, step_order',
   'risk_overrides': 'SELECT * FROM findings.v_override_log ORDER BY overridden_at',

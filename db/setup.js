@@ -16,6 +16,7 @@ const MIGRATIONS = [
   '006_risk.sql',
   '007_controls.sql',
   '008_policies.sql',
+  '009_communication.sql',
 ];
 
 async function apply(client, file) {

@@ -18,6 +18,15 @@ const {
   buildPersonalizedReport,
 } = require('./messageBuilder');
 
+const {
+  generateImmediateCommunication,
+  generateReportCommunication,
+} = require('./messageGenerator');
+
+
+// ==================================================
+// AGRUPAR POR OWNER + CUSTODIAN
+// ==================================================
 
 function groupByOwnerCustodian(findings) {
   const groups = new Map();
@@ -31,60 +40,102 @@ function groupByOwnerCustodian(findings) {
       groups.set(key, {
         ownerId: finding.owner_id,
         ownerName: finding.owner_name,
-        ownerSlackId: finding.owner_slack_id,
+        ownerSlackId:
+          finding.owner_slack_id,
 
-        custodianId: finding.custodian_id,
-        custodianName: finding.custodian_name,
-        custodianSlackId: finding.custodian_slack_id,
+        custodianId:
+          finding.custodian_id,
+        custodianName:
+          finding.custodian_name,
+        custodianSlackId:
+          finding.custodian_slack_id,
 
         findings: [],
       });
     }
 
-    groups.get(key).findings.push(finding);
+    groups
+      .get(key)
+      .findings
+      .push(finding);
   }
 
   return [...groups.values()];
 }
 
 
+// ==================================================
+// EJECUCIÓN DEL AGENTE
+// ==================================================
+
 async function runAgentPreview() {
-  const findings = await getOpenFindings();
+  const findings =
+    await getOpenFindings();
 
   const immediateFindings = [];
   const reportFindings = [];
   const noActionFindings = [];
 
+
+  // ==================================================
+  // DECISIONES
+  // ==================================================
+
   for (const finding of findings) {
-    const state = await getCommunicationState(
-      finding.finding_id
-    );
+    const state =
+      await getCommunicationState(
+        finding.finding_id
+      );
 
-    const decision = decideCommunication(
-      finding,
-      state
-    );
+    const decision =
+      decideCommunication(
+        finding,
+        state
+      );
 
-    finding.communicationDecision = decision;
+    finding.communicationDecision =
+      decision;
+
 
     if (
-      decision.type === 'IMMEDIATE_ALERT' ||
-      decision.type === 'RISK_ESCALATION' ||
-      decision.type === 'RISK_UPDATE'
+      decision.type ===
+        'IMMEDIATE_ALERT' ||
+      decision.type ===
+        'RISK_ESCALATION' ||
+      decision.type ===
+        'RISK_UPDATE'
     ) {
-      immediateFindings.push(finding);
+      immediateFindings.push(
+        finding
+      );
     }
 
-    if (decision.type === 'PERSONALIZED_REPORT') {
-      reportFindings.push(finding);
+
+    if (
+      decision.type ===
+      'PERSONALIZED_REPORT'
+    ) {
+      reportFindings.push(
+        finding
+      );
     }
 
-    if (decision.type === 'NO_ACTION') {
-      noActionFindings.push(finding);
+
+    if (
+      decision.type ===
+      'NO_ACTION'
+    ) {
+      noActionFindings.push(
+        finding
+      );
     }
 
-    // Guardamos únicamente el último riesgo observado.
-    // Todavía NO marcamos que Slack fue enviado.
+
+    // Guardamos solamente qué riesgo
+    // observó el agente.
+    //
+    // Esto NO significa que Slack
+    // haya sido enviado.
     await updateLastSeenRisk(
       finding.finding_id,
       finding.effective_risk
@@ -92,41 +143,85 @@ async function runAgentPreview() {
   }
 
 
-  console.log('\n======================================');
-  console.log(' AI_AGENT — COMMUNICATION PREVIEW');
-  console.log('======================================\n');
+  // ==================================================
+  // RESUMEN
+  // ==================================================
 
-  console.log(`Findings abiertos: ${findings.length}`);
+  console.log(
+    '\n======================================'
+  );
+
+  console.log(
+    ' AI_AGENT — COMMUNICATION + LLM PREVIEW'
+  );
+
+  console.log(
+    '======================================\n'
+  );
+
+
+  console.log(
+    `Findings abiertos: ${findings.length}`
+  );
+
   console.log(
     `Comunicaciones inmediatas: ${immediateFindings.length}`
   );
+
   console.log(
     `Findings para reporte personalizado: ${reportFindings.length}`
   );
+
   console.log(
     `Sin acción inmediata: ${noActionFindings.length}`
   );
 
 
   // ==================================================
-  // ALERTAS INMEDIATAS / ESCALACIONES / ACTUALIZACIONES
+  // P1 / P2
   // ==================================================
 
-  console.log('\n🚨 COMUNICACIONES INMEDIATAS\n');
+  console.log(
+    '\n\n🚨 COMUNICACIONES INMEDIATAS\n'
+  );
 
-  if (immediateFindings.length === 0) {
+
+  if (
+    immediateFindings.length === 0
+  ) {
     console.log(
       'No hay alertas inmediatas pendientes.'
     );
   }
 
-  for (const finding of immediateFindings) {
-    const alert = buildImmediateAlert(finding);
+
+  for (
+    const finding
+    of immediateFindings
+  ) {
+    const alert =
+      buildImmediateAlert(
+        finding
+      );
 
     const decision =
       finding.communicationDecision;
 
-    console.log('--------------------------------------');
+
+    const generated =
+      await generateImmediateCommunication(
+        alert,
+        decision
+      );
+
+
+    console.log(
+      '======================================'
+    );
+
+    console.log(
+      `Finding: ${alert.findingId}`
+    );
 
     console.log(
       `Communication: ${decision.type}`
@@ -136,49 +231,84 @@ async function runAgentPreview() {
       `Reason: ${decision.reason}`
     );
 
-    if (decision.previousRisk) {
+
+    if (
+      decision.previousRisk
+    ) {
       console.log(
-        `Risk change: ${decision.previousRisk} -> ${finding.effective_risk}`
+        `Risk change: ${decision.previousRisk} -> ${decision.currentRisk}`
       );
     }
+
 
     console.log(
-      `${alert.risk} / ${alert.riskLabel}`
+      `Risk: ${alert.risk} / ${alert.riskLabel}`
     );
 
-    console.log(`Finding: ${alert.findingId}`);
-    console.log(`CVE: ${alert.cve}`);
-    console.log(`Asset: ${alert.asset}`);
-    console.log(`Environment: ${alert.environment}`);
-    console.log(`CVSS: ${alert.cvss}`);
-    console.log(`Deadline: ${alert.dueAt}`);
-    console.log(`Overdue: ${alert.overdue}`);
+    console.log(
+      `CVE: ${alert.cve}`
+    );
 
-    console.log('Recipients:');
+    console.log(
+      `Asset: ${alert.asset}`
+    );
 
-    if (alert.recipients.length === 0) {
+
+    console.log('\nRecipients:');
+
+
+    if (
+      alert.recipients.length === 0
+    ) {
       console.log(
-        '  - No hay destinatarios configurados'
+        '  - No hay destinatarios configurados.'
       );
     }
 
-    for (const recipient of alert.recipients) {
+
+    for (
+      const recipient
+      of alert.recipients
+    ) {
       console.log(
         `  - ${recipient.role}: ${recipient.name}` +
         ` | Slack: ${recipient.slackId || 'SIN SLACK_ID'}`
       );
     }
+
+
+    console.log(
+      `\nMessage source: ${generated.source}`
+    );
+
+    console.log(
+      '\n----- MENSAJE -----\n'
+    );
+
+    console.log(
+      generated.text
+    );
+
+    console.log(
+      '\n-------------------\n'
+    );
   }
 
 
   // ==================================================
-  // REPORTES PERSONALIZADOS
+  // P3 / P4
   // ==================================================
 
-  console.log('\n\n📰 REPORTES PERSONALIZADOS\n');
+  console.log(
+    '\n📰 REPORTES PERSONALIZADOS\n'
+  );
+
 
   const groups =
-    groupByOwnerCustodian(reportFindings);
+    groupByOwnerCustodian(
+      reportFindings
+    );
+
 
   if (groups.length === 0) {
     console.log(
@@ -186,11 +316,26 @@ async function runAgentPreview() {
     );
   }
 
-  for (const group of groups) {
-    const report =
-      buildPersonalizedReport(group);
 
-    console.log('======================================');
+  for (
+    const group
+    of groups
+  ) {
+    const report =
+      buildPersonalizedReport(
+        group
+      );
+
+
+    const generated =
+      await generateReportCommunication(
+        report
+      );
+
+
+    console.log(
+      '======================================'
+    );
 
     console.log(
       `Owner: ${report.owner.name || 'SIN OWNER'}`
@@ -201,42 +346,87 @@ async function runAgentPreview() {
     );
 
     console.log(
-      `Vulnerabilidades en reporte: ${report.findings.length}`
+      `Vulnerabilidades: ${report.findings.length}`
     );
 
+
     console.table(
-      report.findings.map((finding) => ({
-        finding: finding.findingId,
-        cve: finding.cve,
-        asset: finding.asset,
-        risk: finding.risk,
-        level: finding.riskLabel,
-        status: finding.status,
-        due: finding.dueAt,
-        overdue: finding.overdue,
-      }))
+      report.findings.map(
+        (finding) => ({
+          finding:
+            finding.findingId,
+
+          cve:
+            finding.cve,
+
+          asset:
+            finding.asset,
+
+          risk:
+            finding.risk,
+
+          level:
+            finding.riskLabel,
+
+          status:
+            finding.status,
+
+          due:
+            finding.dueAt,
+
+          overdue:
+            finding.overdue,
+        })
+      )
+    );
+
+
+    console.log(
+      `\nMessage source: ${generated.source}`
+    );
+
+    console.log(
+      '\n----- MENSAJE -----\n'
+    );
+
+    console.log(
+      generated.text
+    );
+
+    console.log(
+      '\n-------------------\n'
     );
   }
 
 
   // ==================================================
-  // SIN ACCIÓN
+  // NO ACTION
   // ==================================================
 
-  console.log('\n\n✅ SIN ACCIÓN INMEDIATA\n');
+  console.log(
+    '\n✅ SIN ACCIÓN INMEDIATA\n'
+  );
 
-  if (noActionFindings.length === 0) {
+
+  if (
+    noActionFindings.length === 0
+  ) {
     console.log(
       'No hay findings en estado NO_ACTION.'
     );
   }
 
-  for (const finding of noActionFindings) {
+
+  for (
+    const finding
+    of noActionFindings
+  ) {
     const decision =
       finding.communicationDecision;
 
     console.log(
-      `${finding.finding_id} | ${finding.cve_id}` +
+      `${finding.finding_id}` +
+      ` | ${finding.cve_id}` +
       ` | ${finding.effective_risk}` +
       ` | ${decision.reason}`
     );
@@ -244,10 +434,18 @@ async function runAgentPreview() {
 }
 
 
+// ==================================================
+// START
+// ==================================================
+
 runAgentPreview()
   .catch((error) => {
-    console.error('\nAI_AGENT error:');
+    console.error(
+      '\nAI_AGENT error:'
+    );
+
     console.error(error);
+
     process.exitCode = 1;
   })
   .finally(async () => {

@@ -107,8 +107,7 @@ async function assetsTick() {
 
 function handleError(err) {
   log(`Ciclo fallido: ${err.message}`);
-  if (/feed_source/.test(err.message)) log('Falta la migración: ejecuta npm run db:migrate');
-  if (/risk_config|control_link|v_control_rating/.test(err.message)) log('Faltan migraciones del riesgo: ejecuta npm run db:migrate:risk y npm run db:migrate:controls');
+  if (/feed_source|risk_config|control_link|v_control_rating/.test(err.message)) log('Faltan migraciones: ejecuta npm run db:setup');
   if (err.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(err.message)) log('No hay conexión con la base de datos: ejecuta npm run db:up');
 }
 

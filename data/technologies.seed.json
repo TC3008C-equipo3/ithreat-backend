@@ -10,8 +10,8 @@
     "cpe": "cpe:2.3:a:f5:nginx:1.24.0:*:*:*:*:*:*:*",
     "cpe_products": ["f5:nginx", "nginx:nginx"],
     "keywords": ["nginx"],
-    "version_source": "Supuesto",
-    "used_by": ["Application Load Balancer"]
+    "version_source": "Supuesto (componente de laboratorio; el borde público de Lyft es un ELB de AWS con Envoy)",
+    "used_by": ["ALB Nginx"]
   },
   {
     "technology_id": "TECH-002",
@@ -20,12 +20,12 @@
     "vendor": "Kubernetes",
     "category": "Orchestration",
     "os_name": "Amazon Linux",
-    "os_version": "2",
+    "os_version": "2023",
     "cpe": "cpe:2.3:a:kubernetes:kubernetes:1.28.0:*:*:*:*:*:*:*",
     "cpe_products": ["kubernetes:kubernetes"],
     "keywords": ["kubernetes"],
-    "version_source": "Supuesto",
-    "used_by": ["Amazon EKS"]
+    "version_source": "Supuesto (Lyft usa Kubernetes según fuentes públicas; la versión es del laboratorio)",
+    "used_by": ["EKS Cluster"]
   },
   {
     "technology_id": "TECH-003",
@@ -38,8 +38,8 @@
     "cpe": "cpe:2.3:a:envoyproxy:envoy:1.28.0:*:*:*:*:*:*:*",
     "cpe_products": ["envoyproxy:envoy"],
     "keywords": ["envoy proxy", "envoyproxy"],
-    "version_source": "Confirmado (uso en Lyft); versión supuesta",
-    "used_by": ["Envoy (service mesh)"]
+    "version_source": "Supuesto (Lyft creó y usa Envoy según fuentes públicas; la versión es del laboratorio)",
+    "used_by": ["Envoy Proxy"]
   },
   {
     "technology_id": "TECH-004",
@@ -52,8 +52,8 @@
     "cpe": "cpe:2.3:a:nodejs:node.js:20.11.0:*:*:*:*:*:*:*",
     "cpe_products": ["nodejs:node.js"],
     "keywords": ["node.js", "nodejs"],
-    "version_source": "Supuesto",
-    "used_by": ["Matching", "Tracking", "Pricing", "Pagos"]
+    "version_source": "Supuesto (componente de laboratorio; Lyft usa Node.js en frontend y Python/Go en backend)",
+    "used_by": ["Matching Service"]
   },
   {
     "technology_id": "TECH-005",
@@ -61,13 +61,13 @@
     "version": "15.10",
     "vendor": "PostgreSQL Global Development Group",
     "category": "Database",
-    "os_name": "Amazon Linux",
-    "os_version": "2",
+    "os_name": null,
+    "os_version": null,
     "cpe": "cpe:2.3:a:postgresql:postgresql:15.10:*:*:*:*:*:*:*",
     "cpe_products": ["postgresql:postgresql"],
     "keywords": ["postgresql"],
-    "version_source": "Supuesto",
-    "used_by": ["Amazon RDS"]
+    "version_source": "Supuesto (no verificable en fuentes públicas de Lyft)",
+    "used_by": ["RDS PostgreSQL"]
   },
   {
     "technology_id": "TECH-006",
@@ -80,8 +80,8 @@
     "cpe": "cpe:2.3:a:redis:redis:7.2.0:*:*:*:*:*:*:*",
     "cpe_products": ["redis:redis"],
     "keywords": ["redis"],
-    "version_source": "Supuesto",
-    "used_by": ["Amazon ElastiCache"]
+    "version_source": "Supuesto (Lyft usa Redis según fuentes públicas; la versión es del laboratorio)",
+    "used_by": ["ElastiCache Redis"]
   },
   {
     "technology_id": "TECH-007",
@@ -94,7 +94,7 @@
     "cpe": "cpe:2.3:a:apache:kafka:3.4.0:*:*:*:*:*:*:*",
     "cpe_products": ["apache:kafka"],
     "keywords": ["apache kafka", "kafka"],
-    "version_source": "Confirmado (uso en Lyft); versión supuesta",
+    "version_source": "Supuesto (Lyft usa Kafka según fuentes públicas; la versión es del laboratorio)",
     "used_by": ["Amazon MSK"]
   },
   {
@@ -108,8 +108,8 @@
     "cpe": "cpe:2.3:a:apache:spark:3.5.0:*:*:*:*:*:*:*",
     "cpe_products": ["apache:spark"],
     "keywords": ["apache spark"],
-    "version_source": "Confirmado (uso en Lyft); versión supuesta",
-    "used_by": ["Spark (Analítica)"]
+    "version_source": "Supuesto (Lyft usa Spark según fuentes públicas; la versión es del laboratorio)",
+    "used_by": ["Spark Analytics"]
   },
   {
     "technology_id": "TECH-009",
@@ -123,8 +123,8 @@
     "cpe_products": ["canonical:ubuntu_linux"],
     "cpe_names": ["cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*"],
     "keywords": [],
-    "version_source": "Supuesto",
-    "used_by": ["Application Load Balancer (Nginx)", "Servicios Node.js", "ElastiCache (Redis)", "Amazon MSK (Kafka)"],
+    "version_source": "Supuesto (no verificable en fuentes públicas de Lyft)",
+    "used_by": ["Hosts Ubuntu"],
     "mitigation_hint": "Aplicar las actualizaciones de seguridad de Ubuntu (apt update && apt upgrade), reiniciar los servicios afectados y revisar el aviso de Canonical.",
     "advisory_template": "https://ubuntu.com/security/{cve}"
   }

@@ -11,3 +11,5 @@ Amazon MSK,Tracking,true
 Hosts Ubuntu,Viajes,true
 Spark Analytics,Analítica de viajes,true
 Route 53,Viajes,true
+Amazon DynamoDB,Tracking,true
+Amazon S3,Analítica de viajes,true

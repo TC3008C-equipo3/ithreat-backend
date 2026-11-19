@@ -97,9 +97,20 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_control_link_asset ON findings.control_link
 --   Efectivo     diseño eficaz + operación eficaz + sin desviaciones críticas + evaluación vigente
 --   Inefectivo   cualquier otro caso con evidencia
 --   Sin evaluar  nunca evaluado, evaluación vencida, o sin prueba de operación
+-- Vistas de 009_notifications.sql que dependen de v_current_risk (se vuelven a crear en 009)
+-- Vistas de 010_risk_views.sql
+DROP VIEW IF EXISTS findings.v_risk_review_queue CASCADE;
+DROP VIEW IF EXISTS findings.v_override_log CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_explanation CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_history CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_matrix CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_distribution CASCADE;
+DROP VIEW IF EXISTS findings.v_risk_before_after CASCADE;
+DROP VIEW IF EXISTS findings.v_notification_candidates CASCADE;
+DROP VIEW IF EXISTS findings.v_finding_context CASCADE;
 DROP VIEW IF EXISTS findings.v_accepted_risks;
 DROP VIEW IF EXISTS findings.v_remediation_metrics;
-DROP VIEW IF EXISTS findings.v_current_risk;
+DROP VIEW IF EXISTS findings.v_current_risk CASCADE; -- arrastra las vistas de 009-011, que se recrean después
 DROP VIEW IF EXISTS findings.v_control_rating;
 
 CREATE VIEW findings.v_control_rating AS
@@ -138,6 +149,9 @@ LEFT JOIN LATERAL (
   FROM findings.risk_config WHERE key = 'model'
 ) cfg ON true;
 
+-- Una corrección del SOC se puede revocar (el historial se conserva): el último registro decide
+ALTER TABLE findings.risk_override ADD COLUMN IF NOT EXISTS revoked BOOLEAN NOT NULL DEFAULT false;
+
 -- ===== 5. Riesgo vigente: inherente, residual y efectivo =====
 --   calculated_risk = inherente (sin controles)
 --   residual_risk   = después de los controles con evaluación vigente (igual al inherente si no hay controles)
@@ -172,9 +186,11 @@ LEFT JOIN LATERAL (
   ORDER BY r.calculated_at DESC, r.risk_result_id DESC LIMIT 1
 ) rr ON true
 LEFT JOIN LATERAL (
-  SELECT * FROM findings.risk_override o
-  WHERE o.finding_id = f.finding_id
-  ORDER BY o.overridden_at DESC, o.override_id DESC LIMIT 1
+  SELECT l.* FROM (
+    SELECT * FROM findings.risk_override o
+    WHERE o.finding_id = f.finding_id
+    ORDER BY o.overridden_at DESC, o.override_id DESC LIMIT 1
+  ) l WHERE NOT l.revoked
 ) ov ON true
 LEFT JOIN LATERAL (
   SELECT (c.value -> 'sla_days' ->> COALESCE(ov.new_risk, rr.score_breakdown -> 'residual' ->> 'level', rr.calculated_risk))::int AS sla_days

@@ -4,7 +4,7 @@ const { pool } = require('./pool');
 
 // Deja la base lista desde cero (o la pone al día si ya existe). Se puede repetir sin problema.
 //   1. Si la base está vacía, crea el esquema (schema.sql).
-//   2. Aplica en orden todas las migraciones (002 a 008).
+//   2. Aplica en orden todas las migraciones (002 a 014).
 //
 // Uso:  npm run db:setup      (antes: npm run db:up)
 // Todos los archivos son repetibles, así que también sirve para actualizar la base después de un git pull.
@@ -16,7 +16,6 @@ const MIGRATIONS = [
   '006_risk.sql',
   '007_controls.sql',
   '008_policies.sql',
-  '009_communication.sql',
 ];
 
 async function apply(client, file) {

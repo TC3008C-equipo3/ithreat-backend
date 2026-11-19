@@ -6,3 +6,6 @@ data/nvd-cpe-cache.json
 data/runs/
 threatintel.dump
 *.log
+data/exports/
+
+raw-data/*/*.json

@@ -9,3 +9,5 @@ Amazon MSK,Transporte,Apache Kafka 3.4.0,Mensajería,PRD,High,false,Equipo Datos
 Hosts Ubuntu,Transporte,Ubuntu Linux 22.04,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
 Spark Analytics,Analítica,Apache Spark 3.5.0,Cómputo,PRD,Medium,false,Equipo Datos,Equipo Datos,,
 Route 53,Transporte,Route 53 (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,sí
+Amazon DynamoDB,Transporte,Amazon DynamoDB (administrado),Base de datos,PRD,Critical,false,Equipo Datos,Plataforma/SRE,,sí
+Amazon S3,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,sí

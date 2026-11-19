@@ -6,3 +6,5 @@ Matching Service,RDS PostgreSQL,network_traffic,TCP 5432,Consultas de viajes
 Matching Service,ElastiCache Redis,network_traffic,TCP 6379,Caché de ubicación
 Matching Service,Amazon MSK,data_flow,TCP 9092,Eventos de viajes
 Amazon MSK,Spark Analytics,data_flow,TCP 9092,Eventos hacia analítica
+Matching Service,Amazon DynamoDB,data_flow,TCP 443,Registro del seguimiento de viajes
+Spark Analytics,Amazon S3,data_flow,TCP 443,Lectura y escritura del data lake

@@ -13,3 +13,104 @@ Spark Analytics,Analítica de viajes,true
 Route 53,Viajes,true
 Amazon DynamoDB,Tracking,true
 Amazon S3,Analítica de viajes,true
+Amazon CloudFront,Viajes,true
+AWS WAF,Viajes,true
+Amazon API Gateway,Viajes,true
+Firewall perimetral Cisco ASA,Viajes,true
+Envoy Proxy (QAS),Viajes,true
+Envoy Proxy (DEV),Viajes,true
+ALB Nginx (QAS),Viajes,true
+ALB Nginx (DEV),Viajes,true
+Ride Request Service,Viajes,true
+Ride Request Service (QAS),Viajes,true
+Ride Request Service (DEV),Viajes,true
+Dispatch Service,Matching,true
+Dispatch Service (QAS),Matching,true
+Pricing Service,Viajes,true
+Pricing Service (QAS),Viajes,true
+Payments Service,Pagos,true
+Payments Service (QAS),Pagos,true
+Payments Service (DEV),Pagos,true
+Driver Location Service,Tracking,true
+ETA Service,Viajes,true
+Rider Profile Service,Usuarios,true
+Rider Profile Service (QAS),Usuarios,true
+Driver Profile Service,Usuarios,true
+Notification Service,Notificaciones,true
+Trip History Service,Viajes,true
+Fraud Detection Service,Pagos,true
+Promotions Service,Pagos,true
+Bike and Scooter Service,EcoBici,true
+Bike and Scooter Service (QAS),EcoBici,true
+Station Availability Service,EcoBici,true
+Station Availability Service (DEV),EcoBici,true
+Support Chat Service,Usuarios,true
+Maps Routing Service,Viajes,true
+Safety SOS Service,Seguridad del viaje,true
+Ratings Service,Viajes,true
+Billing Invoicing Service,Pagos,true
+Keycloak Identity Provider,Usuarios,true
+Keycloak Identity Provider (QAS),Usuarios,true
+RDS PostgreSQL (QAS),Viajes,true
+RDS PostgreSQL (DEV),Viajes,true
+PostgreSQL Payments,Pagos,true
+PostgreSQL Trips,Viajes,true
+PostgreSQL Rider and Driver Profiles,Usuarios,true
+ElastiCache Redis Sessions,Usuarios,true
+Redis (DEV),Viajes,true
+Amazon MSK (QAS),Tracking,true
+Amazon SQS,Notificaciones,true
+Amazon SNS,Notificaciones,true
+AWS Secrets Manager,Seguridad de la plataforma,true
+AWS KMS,Seguridad de la plataforma,true
+AWS IAM,Seguridad de la plataforma,true
+Amazon ECR,Viajes,true
+Nodos EKS (containerd),Viajes,true
+EKS Cluster (QAS),Viajes,true
+EKS Cluster (DEV),Viajes,true
+Hosts Ubuntu (QAS),Viajes,true
+Flink Streaming,Procesamiento en tiempo real,true
+Flink Streaming (QAS),Procesamiento en tiempo real,true
+Beam Pipelines,Orquestación de datos,true
+Spark Analytics (QAS),Analítica de viajes,true
+Trino Cluster,Analítica de viajes,true
+Airflow Scheduler,Orquestación de datos,true
+Airflow Webserver,Orquestación de datos,true
+Airflow (QAS),Orquestación de datos,true
+Flyte Orchestrator,Orquestación de datos,true
+Hive Metastore,Analítica de viajes,true
+ClickHouse Cluster,Analítica de viajes,true
+ClickHouse (QAS),Analítica de viajes,true
+Superset Dashboards,Catálogo y tableros,true
+Amundsen Catalog,Catálogo y tableros,true
+Amazon Kinesis Streams,Procesamiento en tiempo real,true
+Amazon MSK Analytics,Procesamiento en tiempo real,true
+S3 Data Lake Raw,Analítica de viajes,true
+S3 Data Lake Curated,Analítica de viajes,true
+S3 Backups,Analítica de viajes,true
+PostgreSQL Airflow Metadata,Orquestación de datos,true
+PostgreSQL Superset Metadata,Catálogo y tableros,true
+Redis Superset Cache,Catálogo y tableros,true
+Hosts Ubuntu Analytics,Analítica de viajes,true
+EKS Analytics Cluster,Analítica de viajes,true
+DynamoDB Features Store,Analítica de viajes,true
+ERP SAP S/4HANA,Finanzas y contabilidad,true
+CRM Salesforce,Ventas,true
+Workday RR.HH.,Recursos humanos,true
+Microsoft 365,TI corporativa,true
+Zendesk Soporte a Clientes,Soporte al cliente,true
+DocuSign Legal,Legal,true
+HubSpot Marketing,Marketing,true
+Okta Corporativo,TI corporativa,true
+Active Directory DC1,TI corporativa,true
+Active Directory DC2,TI corporativa,true
+File Server Corporativo,TI corporativa,true
+SQL Server Reportes Finanzas,Finanzas y contabilidad,true
+VPN Cisco ASA Empleados,TI corporativa,true
+Jenkins CI/CD,Operación de la plataforma,true
+Grafana Monitoreo,Operación de la plataforma,true
+Prometheus Métricas,Operación de la plataforma,true
+OpenSearch Logs,Operación de la plataforma,true
+Bastion Ubuntu,Operación de la plataforma,true
+Hosts Ubuntu (DEV),Viajes,true
+Jenkins CI/CD (DEV),Operación de la plataforma,true

@@ -1,114 +1,114 @@
-nombre,arquitectura,tecnologia,tipo,ambiente,criticidad,expuesto_internet,responsable,custodio,hostname,nueva_tecnologia
-ALB Nginx,Transporte,Nginx 1.24.0,Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,
-EKS Cluster,Transporte,Kubernetes 1.28.0,Cómputo,PRD,Critical,false,Plataforma/SRE,Plataforma/SRE,,
-Envoy Proxy,Transporte,Envoy 1.28.0,Red,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
-Matching Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
-RDS PostgreSQL,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Datos,Equipo Datos,,
-ElastiCache Redis,Transporte,Redis 7.2.0,Caché,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
-Amazon MSK,Transporte,Apache Kafka 3.4.0,Mensajería,PRD,High,false,Equipo Datos,Plataforma/SRE,,
-Hosts Ubuntu,Transporte,Ubuntu Linux 22.04,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
-Spark Analytics,Analítica,Apache Spark 3.5.0,Cómputo,PRD,Medium,false,Equipo Datos,Equipo Datos,,
-Route 53,Transporte,Route 53 (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,sí
-Amazon DynamoDB,Transporte,Amazon DynamoDB (administrado),Base de datos,PRD,Critical,false,Equipo Datos,Plataforma/SRE,,sí
-Amazon S3,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,sí
-Amazon CloudFront,Transporte,Amazon CloudFront (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,
-AWS WAF,Transporte,AWS WAF (administrado),SaaS,PRD,Critical,true,Equipo Seguridad,Plataforma/SRE,,
-Amazon API Gateway,Transporte,Amazon API Gateway (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,
-Firewall perimetral Cisco ASA,Transporte,Cisco ASA 9.18.4,Red,PRD,Critical,true,Equipo Seguridad,Plataforma/SRE,,
-Envoy Proxy (QAS),Transporte,Envoy 1.28.0,Red,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,
-Envoy Proxy (DEV),Transporte,Envoy 1.28.0,Red,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,
-ALB Nginx (QAS),Transporte,Nginx 1.24.0,Red,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,
-ALB Nginx (DEV),Transporte,Nginx 1.24.0,Red,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,
-Ride Request Service,Transporte,Python 3.11.9,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
-Ride Request Service (QAS),Transporte,Python 3.11.9,Cómputo,QAS,Medium,false,Equipo Matching,Plataforma/SRE,,
-Ride Request Service (DEV),Transporte,Python 3.11.9,Cómputo,DEV,Low,false,Equipo Matching,Plataforma/SRE,,
-Dispatch Service,Transporte,Golang 1.22.3,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
-Dispatch Service (QAS),Transporte,Golang 1.22.3,Cómputo,QAS,Medium,false,Equipo Matching,Plataforma/SRE,,
-Pricing Service,Transporte,Golang 1.22.3,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
-Pricing Service (QAS),Transporte,Golang 1.22.3,Cómputo,QAS,Medium,false,Equipo Matching,Plataforma/SRE,,
-Payments Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Critical,false,Equipo Pagos,Plataforma/SRE,,
-Payments Service (QAS),Transporte,Node.js 20.11.0,Cómputo,QAS,Medium,false,Equipo Pagos,Plataforma/SRE,,
-Payments Service (DEV),Transporte,Node.js 20.11.0,Cómputo,DEV,Low,false,Equipo Pagos,Plataforma/SRE,,
-Driver Location Service,Transporte,Golang 1.22.3,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
-ETA Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,
-Rider Profile Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Usuarios,Plataforma/SRE,,
-Rider Profile Service (QAS),Transporte,Python 3.11.9,Cómputo,QAS,Medium,false,Equipo Usuarios,Plataforma/SRE,,
-Driver Profile Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Usuarios,Plataforma/SRE,,
-Notification Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,
-Trip History Service,Transporte,Node.js 20.11.0,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,
-Fraud Detection Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Pagos,Plataforma/SRE,,
-Promotions Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Medium,false,Equipo Pagos,Plataforma/SRE,,
-Bike and Scooter Service,Transporte,Golang 1.22.3,Cómputo,PRD,High,false,Equipo EcoBici,Plataforma/SRE,,
-Bike and Scooter Service (QAS),Transporte,Golang 1.22.3,Cómputo,QAS,Medium,false,Equipo EcoBici,Plataforma/SRE,,
-Station Availability Service,Transporte,Node.js 20.11.0,Cómputo,PRD,High,false,Equipo EcoBici,Plataforma/SRE,,
-Station Availability Service (DEV),Transporte,Node.js 20.11.0,Cómputo,DEV,Low,false,Equipo EcoBici,Plataforma/SRE,,
-Support Chat Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Medium,false,Equipo Usuarios,Plataforma/SRE,,
-Maps Routing Service,Transporte,Golang 1.22.3,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,
-Safety SOS Service,Transporte,Python 3.11.9,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,
-Ratings Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Medium,false,Equipo Matching,Plataforma/SRE,,
-Billing Invoicing Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Pagos,Plataforma/SRE,,
-Keycloak Identity Provider,Transporte,Keycloak 23.0.7,Cómputo,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,
-Keycloak Identity Provider (QAS),Transporte,Keycloak 23.0.7,Cómputo,QAS,Medium,false,Equipo Seguridad,Plataforma/SRE,,
-RDS PostgreSQL (QAS),Transporte,PostgreSQL 15.10,Base de datos,QAS,Medium,false,Equipo Datos,Equipo Datos,,
-RDS PostgreSQL (DEV),Transporte,PostgreSQL 15.10,Base de datos,DEV,Low,false,Equipo Datos,Equipo Datos,,
-PostgreSQL Payments,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Pagos,Plataforma/SRE,,
-PostgreSQL Trips,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Datos,Equipo Datos,,
-PostgreSQL Rider and Driver Profiles,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Usuarios,Plataforma/SRE,,
-ElastiCache Redis Sessions,Transporte,Redis 7.2.0,Caché,PRD,High,false,Equipo Usuarios,Plataforma/SRE,,
-Redis (DEV),Transporte,Redis 7.2.0,Caché,DEV,Low,false,Equipo Datos,Equipo Datos,,
-Amazon MSK (QAS),Transporte,Apache Kafka 3.4.0,Mensajería,QAS,Medium,false,Equipo Datos,Equipo Datos,,
-Amazon SQS,Transporte,Amazon SQS (administrado),Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,
-Amazon SNS,Transporte,Amazon SNS (administrado),Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,
-AWS Secrets Manager,Transporte,AWS Secrets Manager (administrado),SaaS,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,
-AWS KMS,Transporte,AWS KMS (administrado),SaaS,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,
-AWS IAM,Transporte,AWS IAM (administrado),SaaS,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,
-Amazon ECR,Transporte,Amazon ECR (administrado),Almacenamiento,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
-Nodos EKS (containerd),Transporte,containerd 1.7.11,Cómputo,PRD,Critical,false,Plataforma/SRE,Plataforma/SRE,,
-EKS Cluster (QAS),Transporte,Kubernetes 1.28.0,Cómputo,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,
-EKS Cluster (DEV),Transporte,Kubernetes 1.28.0,Cómputo,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,
-Hosts Ubuntu (QAS),Transporte,Ubuntu Linux 22.04,Cómputo,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,
-Flink Streaming,Analítica,Apache Flink 1.18.1,Cómputo,PRD,High,false,Equipo Analítica,Equipo Datos,,
-Flink Streaming (QAS),Analítica,Apache Flink 1.18.1,Cómputo,QAS,Medium,false,Equipo Analítica,Equipo Datos,,
-Beam Pipelines,Analítica,Apache Beam 2.53.0,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-Spark Analytics (QAS),Analítica,Apache Spark 3.5.0,Cómputo,QAS,Low,false,Equipo Analítica,Equipo Datos,,
-Trino Cluster,Analítica,Trino 435,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-Airflow Scheduler,Analítica,Apache Airflow 2.8.1,Cómputo,PRD,High,false,Equipo Analítica,Equipo Datos,,
-Airflow Webserver,Analítica,Apache Airflow 2.8.1,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-Airflow (QAS),Analítica,Apache Airflow 2.8.1,Cómputo,QAS,Low,false,Equipo Analítica,Equipo Datos,,
-Flyte Orchestrator,Analítica,Flyte 1.11.0,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-Hive Metastore,Analítica,Apache Hive 3.1.3,Base de datos,PRD,High,false,Equipo Analítica,Equipo Datos,,
-ClickHouse Cluster,Analítica,ClickHouse 24.1.5,Base de datos,PRD,High,false,Equipo Analítica,Equipo Datos,,
-ClickHouse (QAS),Analítica,ClickHouse 24.1.5,Base de datos,QAS,Low,false,Equipo Analítica,Equipo Datos,,
-Superset Dashboards,Analítica,Apache Superset 3.1.0,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-Amundsen Catalog,Analítica,Amundsen 4.0.0,Cómputo,PRD,Low,false,Equipo Analítica,Equipo Datos,,
-Amazon Kinesis Streams,Analítica,Amazon Kinesis (administrado),Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,
-Amazon MSK Analytics,Analítica,Apache Kafka 3.4.0,Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,
-S3 Data Lake Raw,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,
-S3 Data Lake Curated,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,
-S3 Backups,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,
-PostgreSQL Airflow Metadata,Analítica,PostgreSQL 15.10,Base de datos,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-PostgreSQL Superset Metadata,Analítica,PostgreSQL 15.10,Base de datos,PRD,Low,false,Equipo Analítica,Equipo Datos,,
-Redis Superset Cache,Analítica,Redis 7.2.0,Caché,PRD,Low,false,Equipo Analítica,Equipo Datos,,
-Hosts Ubuntu Analytics,Analítica,Ubuntu Linux 22.04,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-EKS Analytics Cluster,Analítica,Kubernetes 1.28.0,Cómputo,PRD,High,false,Equipo Analítica,Equipo Datos,,
-DynamoDB Features Store,Analítica,Amazon DynamoDB (administrado),Base de datos,PRD,Medium,false,Equipo Analítica,Equipo Datos,,
-ERP SAP S/4HANA,ERP,SAP S/4HANA (administrado),SaaS,PRD,Critical,false,Finanzas,TI Corporativa,,
-CRM Salesforce,CRM,Salesforce (administrado),SaaS,PRD,High,false,Ventas,TI Corporativa,,
-Workday RR.HH.,ERP,Workday (administrado),SaaS,PRD,High,false,RR.HH.,TI Corporativa,,
-Microsoft 365,ERP,Microsoft 365 (administrado),SaaS,PRD,High,false,TI Corporativa,TI Corporativa,,
-Zendesk Soporte a Clientes,CRM,Zendesk (administrado),SaaS,PRD,Medium,false,Soporte al Cliente,TI Corporativa,,
-DocuSign Legal,ERP,DocuSign CLM (administrado),SaaS,PRD,Medium,false,Legal,TI Corporativa,,
-HubSpot Marketing,CRM,HubSpot (administrado),SaaS,PRD,Low,false,Marketing,TI Corporativa,,
-Okta Corporativo,ERP,Okta (administrado),SaaS,PRD,Critical,false,TI Corporativa,TI Corporativa,,
-Active Directory DC1,ERP,Windows Server 2022,Cómputo,PRD,Critical,false,TI Corporativa,TI Corporativa,,
-Active Directory DC2,ERP,Windows Server 2022,Cómputo,PRD,Critical,false,TI Corporativa,TI Corporativa,,
-File Server Corporativo,ERP,Windows Server 2022,Cómputo,PRD,Medium,false,TI Corporativa,TI Corporativa,,
-SQL Server Reportes Finanzas,ERP,Microsoft SQL Server 2019,Base de datos,PRD,High,false,Finanzas,TI Corporativa,,
-VPN Cisco ASA Empleados,ERP,Cisco ASA 9.18.4,Red,PRD,High,true,TI Corporativa,TI Corporativa,,
-Jenkins CI/CD,Transporte,Jenkins 2.440.1,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
-Grafana Monitoreo,Transporte,Grafana 10.2.3,Cómputo,PRD,Medium,false,Plataforma/SRE,Plataforma/SRE,,
-Prometheus Métricas,Transporte,Prometheus 2.48.1,Cómputo,PRD,Medium,false,Plataforma/SRE,Plataforma/SRE,,
-OpenSearch Logs,Transporte,OpenSearch 2.11.1,Base de datos,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
-Bastion Ubuntu,Transporte,Ubuntu Linux 22.04,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,
-Hosts Ubuntu (DEV),Transporte,Ubuntu Linux 22.04,Cómputo,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,
-Jenkins CI/CD (DEV),Transporte,Jenkins 2.440.1,Cómputo,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,
+nombre,arquitectura,tecnologia,tipo,ambiente,criticidad,expuesto_internet,responsable,custodio,hostname,nueva_tecnologia,confidencialidad,integridad,disponibilidad
+ALB Nginx,Transporte,Nginx 1.24.0,Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,,2,3,3
+EKS Cluster,Transporte,Kubernetes 1.28.0,Cómputo,PRD,Critical,false,Plataforma/SRE,Plataforma/SRE,,,2,3,3
+Envoy Proxy,Transporte,Envoy 1.28.0,Red,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,,2,2,3
+Matching Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,,2,3,3
+RDS PostgreSQL,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Datos,Equipo Datos,,,3,3,3
+ElastiCache Redis,Transporte,Redis 7.2.0,Caché,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,,2,3,3
+Amazon MSK,Transporte,Apache Kafka 3.4.0,Mensajería,PRD,High,false,Equipo Datos,Plataforma/SRE,,,2,2,3
+Hosts Ubuntu,Transporte,Ubuntu Linux 22.04,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,,2,2,3
+Spark Analytics,Analítica,Apache Spark 3.5.0,Cómputo,PRD,Medium,false,Equipo Datos,Equipo Datos,,,2,2,1
+Route 53,Transporte,Route 53 (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,sí,2,3,3
+Amazon DynamoDB,Transporte,Amazon DynamoDB (administrado),Base de datos,PRD,Critical,false,Equipo Datos,Plataforma/SRE,,sí,3,3,3
+Amazon S3,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,sí,3,2,2
+Amazon CloudFront,Transporte,Amazon CloudFront (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,,2,3,3
+AWS WAF,Transporte,AWS WAF (administrado),SaaS,PRD,Critical,true,Equipo Seguridad,Plataforma/SRE,,,2,3,3
+Amazon API Gateway,Transporte,Amazon API Gateway (administrado),Red,PRD,Critical,true,Plataforma/SRE,Plataforma/SRE,,,2,3,3
+Firewall perimetral Cisco ASA,Transporte,Cisco ASA 9.18.4,Red,PRD,Critical,true,Equipo Seguridad,Plataforma/SRE,,,2,3,3
+Envoy Proxy (QAS),Transporte,Envoy 1.28.0,Red,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,,2,2,1
+Envoy Proxy (DEV),Transporte,Envoy 1.28.0,Red,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,,1,1,1
+ALB Nginx (QAS),Transporte,Nginx 1.24.0,Red,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,,2,2,1
+ALB Nginx (DEV),Transporte,Nginx 1.24.0,Red,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,,1,1,1
+Ride Request Service,Transporte,Python 3.11.9,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,,2,3,3
+Ride Request Service (QAS),Transporte,Python 3.11.9,Cómputo,QAS,Medium,false,Equipo Matching,Plataforma/SRE,,,2,2,1
+Ride Request Service (DEV),Transporte,Python 3.11.9,Cómputo,DEV,Low,false,Equipo Matching,Plataforma/SRE,,,1,1,1
+Dispatch Service,Transporte,Golang 1.22.3,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,,2,3,3
+Dispatch Service (QAS),Transporte,Golang 1.22.3,Cómputo,QAS,Medium,false,Equipo Matching,Plataforma/SRE,,,2,2,1
+Pricing Service,Transporte,Golang 1.22.3,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,,2,3,3
+Pricing Service (QAS),Transporte,Golang 1.22.3,Cómputo,QAS,Medium,false,Equipo Matching,Plataforma/SRE,,,2,2,1
+Payments Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Critical,false,Equipo Pagos,Plataforma/SRE,,,3,3,3
+Payments Service (QAS),Transporte,Node.js 20.11.0,Cómputo,QAS,Medium,false,Equipo Pagos,Plataforma/SRE,,,2,2,1
+Payments Service (DEV),Transporte,Node.js 20.11.0,Cómputo,DEV,Low,false,Equipo Pagos,Plataforma/SRE,,,1,1,1
+Driver Location Service,Transporte,Golang 1.22.3,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,,2,3,3
+ETA Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,,1,2,3
+Rider Profile Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Usuarios,Plataforma/SRE,,,3,2,2
+Rider Profile Service (QAS),Transporte,Python 3.11.9,Cómputo,QAS,Medium,false,Equipo Usuarios,Plataforma/SRE,,,2,2,1
+Driver Profile Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Usuarios,Plataforma/SRE,,,3,2,2
+Notification Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,,1,2,3
+Trip History Service,Transporte,Node.js 20.11.0,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,,3,2,2
+Fraud Detection Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Pagos,Plataforma/SRE,,,3,2,2
+Promotions Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Medium,false,Equipo Pagos,Plataforma/SRE,,,2,2,1
+Bike and Scooter Service,Transporte,Golang 1.22.3,Cómputo,PRD,High,false,Equipo EcoBici,Plataforma/SRE,,,2,2,3
+Bike and Scooter Service (QAS),Transporte,Golang 1.22.3,Cómputo,QAS,Medium,false,Equipo EcoBici,Plataforma/SRE,,,2,2,1
+Station Availability Service,Transporte,Node.js 20.11.0,Cómputo,PRD,High,false,Equipo EcoBici,Plataforma/SRE,,,2,2,3
+Station Availability Service (DEV),Transporte,Node.js 20.11.0,Cómputo,DEV,Low,false,Equipo EcoBici,Plataforma/SRE,,,1,1,1
+Support Chat Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Medium,false,Equipo Usuarios,Plataforma/SRE,,,2,2,1
+Maps Routing Service,Transporte,Golang 1.22.3,Cómputo,PRD,High,false,Equipo Matching,Plataforma/SRE,,,1,2,3
+Safety SOS Service,Transporte,Python 3.11.9,Cómputo,PRD,Critical,false,Equipo Matching,Plataforma/SRE,,,2,3,3
+Ratings Service,Transporte,Node.js 20.11.0,Cómputo,PRD,Medium,false,Equipo Matching,Plataforma/SRE,,,2,2,1
+Billing Invoicing Service,Transporte,Python 3.11.9,Cómputo,PRD,High,false,Equipo Pagos,Plataforma/SRE,,,3,2,2
+Keycloak Identity Provider,Transporte,Keycloak 23.0.7,Cómputo,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,,3,3,3
+Keycloak Identity Provider (QAS),Transporte,Keycloak 23.0.7,Cómputo,QAS,Medium,false,Equipo Seguridad,Plataforma/SRE,,,2,2,1
+RDS PostgreSQL (QAS),Transporte,PostgreSQL 15.10,Base de datos,QAS,Medium,false,Equipo Datos,Equipo Datos,,,2,2,1
+RDS PostgreSQL (DEV),Transporte,PostgreSQL 15.10,Base de datos,DEV,Low,false,Equipo Datos,Equipo Datos,,,1,1,1
+PostgreSQL Payments,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Pagos,Plataforma/SRE,,,3,3,3
+PostgreSQL Trips,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Datos,Equipo Datos,,,3,3,3
+PostgreSQL Rider and Driver Profiles,Transporte,PostgreSQL 15.10,Base de datos,PRD,Critical,false,Equipo Usuarios,Plataforma/SRE,,,3,3,3
+ElastiCache Redis Sessions,Transporte,Redis 7.2.0,Caché,PRD,High,false,Equipo Usuarios,Plataforma/SRE,,,2,2,3
+Redis (DEV),Transporte,Redis 7.2.0,Caché,DEV,Low,false,Equipo Datos,Equipo Datos,,,1,1,1
+Amazon MSK (QAS),Transporte,Apache Kafka 3.4.0,Mensajería,QAS,Medium,false,Equipo Datos,Equipo Datos,,,2,2,1
+Amazon SQS,Transporte,Amazon SQS (administrado),Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,,2,2,3
+Amazon SNS,Transporte,Amazon SNS (administrado),Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,,2,2,3
+AWS Secrets Manager,Transporte,AWS Secrets Manager (administrado),SaaS,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,,3,3,3
+AWS KMS,Transporte,AWS KMS (administrado),SaaS,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,,3,3,3
+AWS IAM,Transporte,AWS IAM (administrado),SaaS,PRD,Critical,false,Equipo Seguridad,Plataforma/SRE,,,3,3,3
+Amazon ECR,Transporte,Amazon ECR (administrado),Almacenamiento,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,,2,2,3
+Nodos EKS (containerd),Transporte,containerd 1.7.11,Cómputo,PRD,Critical,false,Plataforma/SRE,Plataforma/SRE,,,2,3,3
+EKS Cluster (QAS),Transporte,Kubernetes 1.28.0,Cómputo,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,,2,2,1
+EKS Cluster (DEV),Transporte,Kubernetes 1.28.0,Cómputo,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,,1,1,1
+Hosts Ubuntu (QAS),Transporte,Ubuntu Linux 22.04,Cómputo,QAS,Medium,false,Plataforma/SRE,Plataforma/SRE,,,2,2,1
+Flink Streaming,Analítica,Apache Flink 1.18.1,Cómputo,PRD,High,false,Equipo Analítica,Equipo Datos,,,2,2,2
+Flink Streaming (QAS),Analítica,Apache Flink 1.18.1,Cómputo,QAS,Medium,false,Equipo Analítica,Equipo Datos,,,2,1,1
+Beam Pipelines,Analítica,Apache Beam 2.53.0,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,2,2,1
+Spark Analytics (QAS),Analítica,Apache Spark 3.5.0,Cómputo,QAS,Low,false,Equipo Analítica,Equipo Datos,,,1,1,1
+Trino Cluster,Analítica,Trino 435,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,2,2,1
+Airflow Scheduler,Analítica,Apache Airflow 2.8.1,Cómputo,PRD,High,false,Equipo Analítica,Equipo Datos,,,1,3,2
+Airflow Webserver,Analítica,Apache Airflow 2.8.1,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,1,2,2
+Airflow (QAS),Analítica,Apache Airflow 2.8.1,Cómputo,QAS,Low,false,Equipo Analítica,Equipo Datos,,,1,1,1
+Flyte Orchestrator,Analítica,Flyte 1.11.0,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,1,2,2
+Hive Metastore,Analítica,Apache Hive 3.1.3,Base de datos,PRD,High,false,Equipo Analítica,Equipo Datos,,,3,2,2
+ClickHouse Cluster,Analítica,ClickHouse 24.1.5,Base de datos,PRD,High,false,Equipo Analítica,Equipo Datos,,,3,2,2
+ClickHouse (QAS),Analítica,ClickHouse 24.1.5,Base de datos,QAS,Low,false,Equipo Analítica,Equipo Datos,,,1,1,1
+Superset Dashboards,Analítica,Apache Superset 3.1.0,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,2,2,1
+Amundsen Catalog,Analítica,Amundsen 4.0.0,Cómputo,PRD,Low,false,Equipo Analítica,Equipo Datos,,,1,1,1
+Amazon Kinesis Streams,Analítica,Amazon Kinesis (administrado),Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,,2,2,2
+Amazon MSK Analytics,Analítica,Apache Kafka 3.4.0,Mensajería,PRD,High,false,Equipo Datos,Equipo Datos,,,2,2,2
+S3 Data Lake Raw,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,,3,2,2
+S3 Data Lake Curated,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,,3,2,2
+S3 Backups,Analítica,Amazon S3 (administrado),Almacenamiento,PRD,High,false,Equipo Datos,Equipo Datos,,,3,2,2
+PostgreSQL Airflow Metadata,Analítica,PostgreSQL 15.10,Base de datos,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,1,2,2
+PostgreSQL Superset Metadata,Analítica,PostgreSQL 15.10,Base de datos,PRD,Low,false,Equipo Analítica,Equipo Datos,,,1,1,1
+Redis Superset Cache,Analítica,Redis 7.2.0,Caché,PRD,Low,false,Equipo Analítica,Equipo Datos,,,1,1,1
+Hosts Ubuntu Analytics,Analítica,Ubuntu Linux 22.04,Cómputo,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,2,2,1
+EKS Analytics Cluster,Analítica,Kubernetes 1.28.0,Cómputo,PRD,High,false,Equipo Analítica,Equipo Datos,,,2,2,2
+DynamoDB Features Store,Analítica,Amazon DynamoDB (administrado),Base de datos,PRD,Medium,false,Equipo Analítica,Equipo Datos,,,2,2,1
+ERP SAP S/4HANA,ERP,SAP S/4HANA (administrado),SaaS,PRD,Critical,false,Finanzas,TI Corporativa,,,,,
+CRM Salesforce,CRM,Salesforce (administrado),SaaS,PRD,High,false,Ventas,TI Corporativa,,,,,
+Workday RR.HH.,ERP,Workday (administrado),SaaS,PRD,High,false,RR.HH.,TI Corporativa,,,,,
+Microsoft 365,ERP,Microsoft 365 (administrado),SaaS,PRD,High,false,TI Corporativa,TI Corporativa,,,,,
+Zendesk Soporte a Clientes,CRM,Zendesk (administrado),SaaS,PRD,Medium,false,Soporte al Cliente,TI Corporativa,,,,,
+DocuSign Legal,ERP,DocuSign CLM (administrado),SaaS,PRD,Medium,false,Legal,TI Corporativa,,,,,
+HubSpot Marketing,CRM,HubSpot (administrado),SaaS,PRD,Low,false,Marketing,TI Corporativa,,,,,
+Okta Corporativo,ERP,Okta (administrado),SaaS,PRD,Critical,false,TI Corporativa,TI Corporativa,,,,,
+Active Directory DC1,ERP,Windows Server 2022,Cómputo,PRD,Critical,false,TI Corporativa,TI Corporativa,,,,,
+Active Directory DC2,ERP,Windows Server 2022,Cómputo,PRD,Critical,false,TI Corporativa,TI Corporativa,,,,,
+File Server Corporativo,ERP,Windows Server 2022,Cómputo,PRD,Medium,false,TI Corporativa,TI Corporativa,,,,,
+SQL Server Reportes Finanzas,ERP,Microsoft SQL Server 2019,Base de datos,PRD,High,false,Finanzas,TI Corporativa,,,,,
+VPN Cisco ASA Empleados,ERP,Cisco ASA 9.18.4,Red,PRD,High,true,TI Corporativa,TI Corporativa,,,,,
+Jenkins CI/CD,Transporte,Jenkins 2.440.1,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,,3,3,1
+Grafana Monitoreo,Transporte,Grafana 10.2.3,Cómputo,PRD,Medium,false,Plataforma/SRE,Plataforma/SRE,,,1,2,2
+Prometheus Métricas,Transporte,Prometheus 2.48.1,Cómputo,PRD,Medium,false,Plataforma/SRE,Plataforma/SRE,,,1,2,2
+OpenSearch Logs,Transporte,OpenSearch 2.11.1,Base de datos,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,,3,3,1
+Bastion Ubuntu,Transporte,Ubuntu Linux 22.04,Cómputo,PRD,High,false,Plataforma/SRE,Plataforma/SRE,,,3,3,1
+Hosts Ubuntu (DEV),Transporte,Ubuntu Linux 22.04,Cómputo,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,,1,1,1
+Jenkins CI/CD (DEV),Transporte,Jenkins 2.440.1,Cómputo,DEV,Low,false,Plataforma/SRE,Plataforma/SRE,,,1,1,1

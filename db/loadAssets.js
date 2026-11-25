@@ -23,6 +23,13 @@ const TIPOS = {
 const AMBIENTES = { prd: 'PRD', qas: 'QAS', dev: 'DEV' };
 const CRITICIDAD = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' };
 const REL_TIPOS = ['data_flow', 'data_replication', 'ha_replica', 'network_traffic'];
+// Confidencialidad, integridad y disponibilidad (1 a 3): la suma define la criticidad
+// 8-9 Critical, 6-7 High, 4-5 Medium, 3 Low
+const criticidadDesdeCid = (c, i, d) => {
+  const t = c + i + d;
+  return t >= 8 ? 'Critical' : t >= 6 ? 'High' : t >= 4 ? 'Medium' : 'Low';
+};
+const CID_COLS = ['confidencialidad', 'integridad', 'disponibilidad'];
 const BOOL = { true: true, si: true, 1: true, verdadero: true, false: false, no: false, 0: false, falso: false };
 
 function readCsv(name, required) {
@@ -56,6 +63,19 @@ function validate(activos, servicios, relaciones) {
     if (r.ambiente && !AMBIENTES[norm(r.ambiente)]) err('activos.csv', L, `ambiente "${r.ambiente}" no válido (usa PRD, QAS o DEV)`);
     if (r.criticidad && !CRITICIDAD[norm(r.criticidad)]) err('activos.csv', L, `criticidad "${r.criticidad}" no válida (usa Critical, High, Medium o Low)`);
     if (r.expuesto_internet && !(norm(r.expuesto_internet) in BOOL)) err('activos.csv', L, `expuesto_internet "${r.expuesto_internet}" debe ser true o false`);
+
+    // C, I y D son opcionales; si se llena una, deben llenarse las tres (1 a 3) y la criticidad debe coincidir con la suma
+    const filled = CID_COLS.filter((c) => r[c] !== undefined && r[c] !== '');
+    if (filled.length > 0 && filled.length < 3) {
+      err('activos.csv', L, `confidencialidad, integridad y disponibilidad deben venir las tres juntas (faltan ${CID_COLS.filter((c) => !filled.includes(c)).join(', ')})`);
+    } else if (filled.length === 3) {
+      const v = CID_COLS.map((c) => Number(r[c]));
+      if (!v.every((n) => Number.isInteger(n) && n >= 1 && n <= 3)) {
+        err('activos.csv', L, `confidencialidad, integridad y disponibilidad deben ser 1, 2 o 3 (llegaron ${CID_COLS.map((c) => r[c]).join(', ')})`);
+      } else if (CRITICIDAD[norm(r.criticidad)] && CRITICIDAD[norm(r.criticidad)] !== criticidadDesdeCid(...v)) {
+        err('activos.csv', L, `"${r.nombre}": C+I+D = ${v.reduce((a, b) => a + b, 0)} corresponde a ${criticidadDesdeCid(...v)}, pero la criticidad dice ${r.criticidad}`);
+      }
+    }
   }
 
   const principal = new Map();
@@ -129,6 +149,10 @@ async function main() {
     }
 
     await client.query('BEGIN');
+    // Columnas de C, I y D (misma sentencia que db/017_asset_cia.sql; se puede repetir sin problema)
+    for (const col of ['confidentiality', 'integrity', 'availability']) {
+      await client.query(`ALTER TABLE context.asset ADD COLUMN IF NOT EXISTS ${col} SMALLINT CHECK (${col} BETWEEN 1 AND 3)`);
+    }
     // Índices que hacen la carga repetible sin duplicados
     await client.query('CREATE UNIQUE INDEX IF NOT EXISTS uq_asset_arch_name ON context.asset (architecture_id, name)');
     await client.query('CREATE UNIQUE INDEX IF NOT EXISTS uq_asset_relation ON context.asset_relation (source_asset_id, target_asset_id, relation_type)');
@@ -182,16 +206,21 @@ async function main() {
       const custodianId = await getUser(r.custodio, 'Custodian');
       const { rows } = await client.query(
         `INSERT INTO context.asset
-           (name, architecture_id, technology_id, asset_type, environment, criticality, owner_id, custodian_id, internet_exposed, hostname)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+           (name, architecture_id, technology_id, asset_type, environment, criticality, owner_id, custodian_id, internet_exposed, hostname,
+            confidentiality, integrity, availability)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
          ON CONFLICT (architecture_id, name) DO UPDATE SET
            technology_id = EXCLUDED.technology_id, asset_type = EXCLUDED.asset_type, environment = EXCLUDED.environment,
            criticality = EXCLUDED.criticality, owner_id = EXCLUDED.owner_id, custodian_id = EXCLUDED.custodian_id,
-           internet_exposed = EXCLUDED.internet_exposed, hostname = EXCLUDED.hostname
+           internet_exposed = EXCLUDED.internet_exposed, hostname = EXCLUDED.hostname,
+           confidentiality = COALESCE(EXCLUDED.confidentiality, context.asset.confidentiality),
+           integrity = COALESCE(EXCLUDED.integrity, context.asset.integrity),
+           availability = COALESCE(EXCLUDED.availability, context.asset.availability)
          RETURNING asset_id`,
         [
           r.nombre, archId, techMap.get(norm(r.tecnologia)), TIPOS[norm(r.tipo)], AMBIENTES[norm(r.ambiente)],
           CRITICIDAD[norm(r.criticidad)], ownerId, custodianId, BOOL[norm(r.expuesto_internet)], r.hostname || null,
+          ...CID_COLS.map((c) => (r[c] ? Number(r[c]) : null)),
         ]
       );
       assetIds.set(norm(r.nombre), rows[0].asset_id);

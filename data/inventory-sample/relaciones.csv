@@ -8,3 +8,51 @@ Matching Service,Amazon MSK,data_flow,TCP 9092,Eventos de viajes
 Amazon MSK,Spark Analytics,data_flow,TCP 9092,Eventos hacia analítica
 Matching Service,Amazon DynamoDB,data_flow,TCP 443,Registro del seguimiento de viajes
 Spark Analytics,Amazon S3,data_flow,TCP 443,Lectura y escritura del data lake
+Amazon CloudFront,AWS WAF,network_traffic,TCP 443,Tráfico de la app hacia el filtro web
+AWS WAF,Amazon API Gateway,network_traffic,TCP 443,Tráfico filtrado hacia la API
+Amazon API Gateway,Envoy Proxy,network_traffic,TCP 8080,Entrada de la API a la malla de servicios
+Envoy Proxy,Ride Request Service,network_traffic,TCP 8080,Solicitudes de viaje
+Envoy Proxy,Payments Service,network_traffic,TCP 8080,Cobros
+Envoy Proxy,Rider Profile Service,network_traffic,TCP 8080,Datos del pasajero
+Envoy Proxy,Keycloak Identity Provider,network_traffic,TCP 8443,Autenticación de usuarios y servicios
+Ride Request Service,Dispatch Service,data_flow,TCP 8080,Pide asignar conductor
+Dispatch Service,Matching Service,data_flow,TCP 8080,Asignación conductor-pasajero
+Dispatch Service,Pricing Service,network_traffic,TCP 8080,Consulta la tarifa
+Pricing Service,ETA Service,network_traffic,TCP 8080,Tiempo estimado para la tarifa
+Payments Service,PostgreSQL Payments,network_traffic,TCP 5432,Registro de cobros
+Payments Service,Fraud Detection Service,data_flow,TCP 8080,Revisión antifraude
+Payments Service,Billing Invoicing Service,data_flow,TCP 8080,Facturas y recibos
+Rider Profile Service,PostgreSQL Rider and Driver Profiles,network_traffic,TCP 5432,Datos personales de pasajeros
+Driver Profile Service,PostgreSQL Rider and Driver Profiles,network_traffic,TCP 5432,Datos personales de conductores
+Trip History Service,PostgreSQL Trips,network_traffic,TCP 5432,Historial de viajes
+Driver Location Service,Amazon MSK,data_flow,TCP 9092,Ubicación de conductores en tiempo real
+Notification Service,Amazon SNS,data_flow,TCP 443,Envío de notificaciones
+Notification Service,Amazon SQS,data_flow,TCP 443,Cola de notificaciones
+Rider Profile Service,ElastiCache Redis Sessions,network_traffic,TCP 6379,Sesiones
+RDS PostgreSQL,S3 Backups,data_replication,TCP 443,Respaldos de la base de viajes
+Amazon MSK,Amazon MSK Analytics,data_replication,TCP 9092,Réplica de eventos hacia analítica
+Amazon MSK Analytics,Flink Streaming,data_flow,TCP 9092,Eventos para procesar
+Amazon Kinesis Streams,Flink Streaming,data_flow,TCP 443,Eventos de ubicación
+Flink Streaming,S3 Data Lake Raw,data_flow,TCP 443,Datos crudos al data lake
+Beam Pipelines,S3 Data Lake Raw,data_flow,TCP 443,Carga por lotes
+Airflow Scheduler,Spark Analytics,network_traffic,TCP 443,Lanza los trabajos de Spark
+Airflow Scheduler,PostgreSQL Airflow Metadata,network_traffic,TCP 5432,Metadatos de Airflow
+Spark Analytics,S3 Data Lake Curated,data_flow,TCP 443,Datos procesados
+Flyte Orchestrator,Spark Analytics,network_traffic,TCP 443,Flujos de ML
+Trino Cluster,S3 Data Lake Curated,data_flow,TCP 443,Consultas sobre el data lake
+Trino Cluster,Hive Metastore,network_traffic,TCP 9083,Catálogo de tablas
+Amundsen Catalog,Hive Metastore,network_traffic,TCP 9083,Catálogo de datos
+Superset Dashboards,Trino Cluster,network_traffic,TCP 8080,Tableros consultan Trino
+Superset Dashboards,ClickHouse Cluster,network_traffic,TCP 8123,Tableros consultan ClickHouse
+Superset Dashboards,PostgreSQL Superset Metadata,network_traffic,TCP 5432,Metadatos de Superset
+Superset Dashboards,Redis Superset Cache,network_traffic,TCP 6379,Caché de consultas
+S3 Data Lake Curated,ClickHouse Cluster,data_flow,TCP 443,Carga de datos analíticos
+ERP SAP S/4HANA,SQL Server Reportes Finanzas,data_flow,TCP 1433,Datos para reportes financieros
+Active Directory DC1,Active Directory DC2,data_replication,TCP 389,Replicación del dominio
+Okta Corporativo,Microsoft 365,network_traffic,TCP 443,Inicio de sesión único
+VPN Cisco ASA Empleados,Active Directory DC1,network_traffic,TCP 389,Autenticación de la VPN
+Workday RR.HH.,Okta Corporativo,data_flow,TCP 443,Altas y bajas de empleados
+HubSpot Marketing,CRM Salesforce,data_flow,TCP 443,Prospectos de marketing
+Zendesk Soporte a Clientes,CRM Salesforce,data_flow,TCP 443,Tickets ligados a clientes
+Jenkins CI/CD,Amazon ECR,data_flow,TCP 443,Publica imágenes de los servicios
+Prometheus Métricas,Grafana Monitoreo,data_flow,TCP 9090,Métricas para tableros

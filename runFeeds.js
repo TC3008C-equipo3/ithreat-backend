@@ -1,11 +1,13 @@
 const { fetchKEV } = require('./connectors/kevConnector');
 const { fetchNVD } = require('./connectors/nvdConnector');
+const { fetchNVDByProducts } = require('./connectors/nvdByTechnology');
 const { fetchEPSS } = require('./connectors/epssConnector');
 const { fetchRSS } = require('./connectors/rssConnector');
 const { fetchALAS } = require('./connectors/alasConnector');
 const { fetchAwsBulletins } = require('./connectors/awsBulletinsConnector');
 const { saveRawData } = require('./utils/saveRawData');
 const { loadFeeds, isDue, recordRun } = require('./db/feedConfig');
+const { pool } = require('./db/pool');
 
 const CVE_REGEX = /CVE-\d{4}-\d{4,}/g;
 const FIRST_RUN_HOURS = 24;       // ventana de NVD si nunca se ha corrido
@@ -21,6 +23,13 @@ function nvdHoursBack(feed, startedAt, forcedHours) {
   return Math.min(MAX_CATCHUP_HOURS, Math.max(2, Math.ceil(sinceHours + OVERLAP_HOURS)));
 }
 
+// Productos CPE ("proveedor:producto") de las tecnologías con versión del inventario
+async function listCpeProducts() {
+  const { rows } = await pool.query(
+    `SELECT DISTINCT unnest(cpe_products) AS product FROM context.technology WHERE version <> 'N/A' ORDER BY 1`);
+  return rows.map((r) => r.product);
+}
+
 // Un manejador por tipo de fuente. Recibe los feeds ACTIVOS de ese tipo.
 // ok = false significa "sin datos": no se avanza la fecha de última corrida exitosa.
 const HANDLERS = {
@@ -30,11 +39,22 @@ const HANDLERS = {
     return { count: rows.length, ok: rows.length > 0 };
   },
 
+  // Normal: CVE modificados en la ventana de las últimas horas.
+  // Con NVD_BY_TECH=1 se agregan además TODOS los CVE de cada tecnología del inventario (para tecnologías
+  // poco comunes o recién agregadas). Es lento (minutos), por eso solo se corre cuando se pide.
   NVD: async (feeds, ctx) => {
     const hoursBack = nvdHoursBack(feeds[0], ctx.startedAt, ctx.forcedHours);
-    const rows = await fetchNVD({ hoursBack });
+    let rows = await fetchNVD({ hoursBack });
+    let note = `ventana de ${hoursBack} h`;
+    if (process.env.NVD_BY_TECH === '1') {
+      const extra = await fetchNVDByProducts(await listCpeProducts());
+      const seen = new Set(rows.map((r) => r.cve_id));
+      const added = extra.filter((r) => !seen.has(r.cve_id));
+      rows = rows.concat(added);
+      note += ` + ${added.length} por tecnología`;
+    }
     saveRawData('nvd', rows);
-    return { count: rows.length, ok: rows.length > 0, note: `ventana de ${hoursBack} h` };
+    return { count: rows.length, ok: rows.length > 0, note };
   },
 
   RSS: async () => {

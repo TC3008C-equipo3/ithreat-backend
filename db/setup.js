@@ -16,12 +16,14 @@ const MIGRATIONS = [
   '006_risk.sql',
   '007_controls.sql',
   '008_policies.sql',
+  '009_communication.sql',
   '009_notifications.sql',
   '010_risk_views.sql',
   '011_risk_trace.sql',
   '012_risk_narrative.sql',
   '013_risk_review.sql',
   '014_ai_context.sql',
+  '015_communication_state.sql',
   '017_asset_cia.sql',
 ];
 

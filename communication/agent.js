@@ -11,6 +11,9 @@ const {
 const {
   getCommunicationState,
   updateLastSeenRisk,
+  markImmediateSent,
+  markDailyReported,
+  markWeeklyNewsflashSent,
 } = require('./stateRepository');
 
 const {
@@ -23,12 +26,107 @@ const {
   generateReportCommunication,
 } = require('./messageGenerator');
 
+const {
+  sendDirectMessage,
+} = require('./slackClient');
+
+
+const IMMEDIATE_TYPES = new Set([
+  'IMMEDIATE_ALERT',
+  'RISK_ESCALATION',
+  'RISK_UPDATE',
+]);
+
+const REPORT_RISKS = new Set([
+  'P3',
+  'P4',
+]);
+
+const ALL_RISKS = new Set([
+  'P1',
+  'P2',
+  'P3',
+  'P4',
+]);
+
+const TIMEZONE =
+  process.env.REPORT_TIMEZONE ||
+  'America/Mexico_City';
+
 
 // ==================================================
-// AGRUPAR POR OWNER + CUSTODIAN
+// FECHAS
 // ==================================================
 
-function groupByOwnerCustodian(findings) {
+function localDateKey(value) {
+  return new Intl.DateTimeFormat(
+    'en-CA',
+    {
+      timeZone: TIMEZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }
+  ).format(new Date(value));
+}
+
+
+function localWeekKey(value) {
+  const local =
+    localDateKey(value);
+
+  const [year, month, day] =
+    local.split('-').map(Number);
+
+  const date =
+    new Date(
+      Date.UTC(
+        year,
+        month - 1,
+        day
+      )
+    );
+
+  const weekday =
+    (date.getUTCDay() + 6) % 7;
+
+  date.setUTCDate(
+    date.getUTCDate() - weekday
+  );
+
+  return date
+    .toISOString()
+    .slice(0, 10);
+}
+
+
+function wasSentToday(timestamp) {
+  if (!timestamp) return false;
+
+  return (
+    localDateKey(timestamp) ===
+    localDateKey(new Date())
+  );
+}
+
+
+function wasSentThisWeek(timestamp) {
+  if (!timestamp) return false;
+
+  return (
+    localWeekKey(timestamp) ===
+    localWeekKey(new Date())
+  );
+}
+
+
+// ==================================================
+// GROUPING
+// ==================================================
+
+function groupByOwnerCustodian(
+  findings
+) {
   const groups = new Map();
 
   for (const finding of findings) {
@@ -38,15 +136,21 @@ function groupByOwnerCustodian(findings) {
 
     if (!groups.has(key)) {
       groups.set(key, {
-        ownerId: finding.owner_id,
-        ownerName: finding.owner_name,
+        ownerId:
+          finding.owner_id,
+
+        ownerName:
+          finding.owner_name,
+
         ownerSlackId:
           finding.owner_slack_id,
 
         custodianId:
           finding.custodian_id,
+
         custodianName:
           finding.custodian_name,
+
         custodianSlackId:
           finding.custodian_slack_id,
 
@@ -65,144 +169,133 @@ function groupByOwnerCustodian(findings) {
 
 
 // ==================================================
-// EJECUCIÓN DEL AGENTE
+// RECIPIENTS
 // ==================================================
 
-async function runAgentPreview() {
-  const findings =
-    await getOpenFindings();
+function getReportRecipients(report) {
+  const recipients = [];
 
-  const immediateFindings = [];
-  const reportFindings = [];
-  const noActionFindings = [];
+  if (report.owner.userId) {
+    recipients.push({
+      role: 'Owner',
+      name: report.owner.name,
+      slackId: report.owner.slackId,
+    });
+  }
 
+  if (
+    report.custodian.userId &&
+    report.custodian.userId !==
+      report.owner.userId
+  ) {
+    recipients.push({
+      role: 'Custodian',
+      name: report.custodian.name,
+      slackId:
+        report.custodian.slackId,
+    });
+  }
 
-  // ==================================================
-  // DECISIONES
-  // ==================================================
-
-  for (const finding of findings) {
-    const state =
-      await getCommunicationState(
-        finding.finding_id
-      );
-
-    const decision =
-      decideCommunication(
-        finding,
-        state
-      );
-
-    finding.communicationDecision =
-      decision;
-
-
-    if (
-      decision.type ===
-        'IMMEDIATE_ALERT' ||
-      decision.type ===
-        'RISK_ESCALATION' ||
-      decision.type ===
-        'RISK_UPDATE'
-    ) {
-      immediateFindings.push(
-        finding
-      );
-    }
+  return recipients;
+}
 
 
-    if (
-      decision.type ===
-      'PERSONALIZED_REPORT'
-    ) {
-      reportFindings.push(
-        finding
-      );
-    }
-
-
-    if (
-      decision.type ===
-      'NO_ACTION'
-    ) {
-      noActionFindings.push(
-        finding
-      );
-    }
-
-
-    // Guardamos solamente qué riesgo
-    // observó el agente.
-    //
-    // Esto NO significa que Slack
-    // haya sido enviado.
-    await updateLastSeenRisk(
-      finding.finding_id,
-      finding.effective_risk
+async function sendToSlackRecipients(
+  recipients,
+  text
+) {
+  if (!recipients.length) {
+    throw new Error(
+      'No hay destinatarios configurados.'
     );
   }
 
 
-  // ==================================================
-  // RESUMEN
-  // ==================================================
+  const missing =
+    recipients.filter(
+      recipient =>
+        !recipient.slackId ||
+        recipient.slackId ===
+          'TU_MEMBER_ID'
+    );
 
+
+  if (missing.length) {
+    throw new Error(
+      `Faltan Slack IDs para: ${
+        missing
+          .map(
+            item =>
+              `${item.role} ${item.name}`
+          )
+          .join(', ')
+      }`
+    );
+  }
+
+
+  // Si Owner y Custodian apuntan al
+  // mismo Slack ID durante el demo,
+  // solamente mandamos un mensaje.
+  const unique =
+    [
+      ...new Map(
+        recipients.map(
+          recipient => [
+            recipient.slackId,
+            recipient,
+          ]
+        )
+      ).values(),
+    ];
+
+
+  const results = [];
+
+  for (const recipient of unique) {
+    const result =
+      await sendDirectMessage(
+        recipient.slackId,
+        text
+      );
+
+    results.push({
+      name: recipient.name,
+      role: recipient.role,
+      timestamp:
+        result.timestamp,
+    });
+  }
+
+  return results;
+}
+
+
+// ==================================================
+// IMMEDIATE
+// ==================================================
+
+async function processImmediate(
+  findings,
+  dryRun
+) {
   console.log(
-    '\n======================================'
+    '\n🚨 ALERTAS INMEDIATAS\n'
   );
 
-  console.log(
-    ' AI_AGENT — COMMUNICATION + LLM PREVIEW'
-  );
 
-  console.log(
-    '======================================\n'
-  );
-
-
-  console.log(
-    `Findings abiertos: ${findings.length}`
-  );
-
-  console.log(
-    `Comunicaciones inmediatas: ${immediateFindings.length}`
-  );
-
-  console.log(
-    `Findings para reporte personalizado: ${reportFindings.length}`
-  );
-
-  console.log(
-    `Sin acción inmediata: ${noActionFindings.length}`
-  );
-
-
-  // ==================================================
-  // P1 / P2
-  // ==================================================
-
-  console.log(
-    '\n\n🚨 COMUNICACIONES INMEDIATAS\n'
-  );
-
-
-  if (
-    immediateFindings.length === 0
-  ) {
+  if (!findings.length) {
     console.log(
       'No hay alertas inmediatas pendientes.'
     );
+
+    return;
   }
 
 
-  for (
-    const finding
-    of immediateFindings
-  ) {
+  for (const finding of findings) {
     const alert =
-      buildImmediateAlert(
-        finding
-      );
+      buildImmediateAlert(finding);
 
     const decision =
       finding.communicationDecision;
@@ -216,111 +309,112 @@ async function runAgentPreview() {
 
 
     console.log(
-      '======================================'
+      '\n======================================'
     );
 
     console.log(
-      `Finding: ${alert.findingId}`
+      `Finding: ${finding.finding_id}`
     );
 
     console.log(
-      `Communication: ${decision.type}`
+      `CVE: ${finding.cve_id}`
     );
 
     console.log(
-      `Reason: ${decision.reason}`
+      `Decision: ${decision.type}`
+    );
+
+    console.log(
+      `Message source: ${generated.source}`
+    );
+
+    console.log(
+      '\n' + generated.text
     );
 
 
-    if (
-      decision.previousRisk
-    ) {
+    if (dryRun) {
       console.log(
-        `Risk change: ${decision.previousRisk} -> ${decision.currentRisk}`
+        '\n[DRY RUN] No se envió a Slack.'
       );
+
+      continue;
     }
 
 
-    console.log(
-      `Risk: ${alert.risk} / ${alert.riskLabel}`
-    );
-
-    console.log(
-      `CVE: ${alert.cve}`
-    );
-
-    console.log(
-      `Asset: ${alert.asset}`
-    );
+    try {
+      const results =
+        await sendToSlackRecipients(
+          alert.recipients,
+          generated.text
+        );
 
 
-    console.log('\nRecipients:');
-
-
-    if (
-      alert.recipients.length === 0
-    ) {
-      console.log(
-        '  - No hay destinatarios configurados.'
+      // Importante:
+      // solo guardamos el envío
+      // DESPUÉS de que Slack respondió.
+      await markImmediateSent(
+        finding.finding_id,
+        finding.effective_risk
       );
-    }
 
 
-    for (
-      const recipient
-      of alert.recipients
-    ) {
       console.log(
-        `  - ${recipient.role}: ${recipient.name}` +
-        ` | Slack: ${recipient.slackId || 'SIN SLACK_ID'}`
+        '\n✅ Slack confirmó la alerta.'
       );
+
+      console.table(results);
+
+    } catch (error) {
+      console.error(
+        '\n❌ Error enviando alerta:',
+        error.message
+      );
+
+      // No marcamos como enviada.
+      // Podrá reintentarse.
     }
-
-
-    console.log(
-      `\nMessage source: ${generated.source}`
-    );
-
-    console.log(
-      '\n----- MENSAJE -----\n'
-    );
-
-    console.log(
-      generated.text
-    );
-
-    console.log(
-      '\n-------------------\n'
-    );
   }
+}
 
 
-  // ==================================================
-  // P3 / P4
-  // ==================================================
+// ==================================================
+// PERIODIC REPORTS
+// ==================================================
+
+async function processReports(
+  findings,
+  reportType,
+  dryRun
+) {
+  const weekly =
+    reportType ===
+    'WEEKLY_NEWSFLASH';
+
 
   console.log(
-    '\n📰 REPORTES PERSONALIZADOS\n'
+    weekly
+      ? '\n📰 NEWSFLASH SEMANAL\n'
+      : '\n📋 RESUMEN DIARIO\n'
   );
+
+
+  if (!findings.length) {
+    console.log(
+      'No hay vulnerabilidades pendientes para este reporte.'
+    );
+
+    return;
+  }
 
 
   const groups =
     groupByOwnerCustodian(
-      reportFindings
+      findings
     );
 
 
-  if (groups.length === 0) {
-    console.log(
-      'No hay findings pendientes para reporte personalizado.'
-    );
-  }
-
-
-  for (
-    const group
-    of groups
-  ) {
+  for (const group of groups) {
     const report =
       buildPersonalizedReport(
         group
@@ -329,108 +423,319 @@ async function runAgentPreview() {
 
     const generated =
       await generateReportCommunication(
-        report
+        report,
+        reportType
       );
 
 
     console.log(
-      '======================================'
+      '\n======================================'
     );
 
     console.log(
-      `Owner: ${report.owner.name || 'SIN OWNER'}`
+      `Owner: ${report.owner.name}`
     );
 
     console.log(
-      `Custodian: ${report.custodian.name || 'SIN CUSTODIO'}`
+      `Custodian: ${report.custodian.name}`
     );
 
     console.log(
-      `Vulnerabilidades: ${report.findings.length}`
-    );
-
-
-    console.table(
-      report.findings.map(
-        (finding) => ({
-          finding:
-            finding.findingId,
-
-          cve:
-            finding.cve,
-
-          asset:
-            finding.asset,
-
-          risk:
-            finding.risk,
-
-          level:
-            finding.riskLabel,
-
-          status:
-            finding.status,
-
-          due:
-            finding.dueAt,
-
-          overdue:
-            finding.overdue,
-        })
-      )
-    );
-
-
-    console.log(
-      `\nMessage source: ${generated.source}`
+      `Findings: ${report.findings.length}`
     );
 
     console.log(
-      '\n----- MENSAJE -----\n'
+      `Message source: ${generated.source}`
     );
 
     console.log(
-      generated.text
+      '\n' + generated.text
     );
 
-    console.log(
-      '\n-------------------\n'
-    );
+
+    if (dryRun) {
+      console.log(
+        '\n[DRY RUN] No se envió a Slack.'
+      );
+
+      continue;
+    }
+
+
+    try {
+      const recipients =
+        getReportRecipients(report);
+
+
+      const results =
+        await sendToSlackRecipients(
+          recipients,
+          generated.text
+        );
+
+
+      // Solo registramos después
+      // del envío confirmado.
+      for (
+        const finding
+        of group.findings
+      ) {
+        if (weekly) {
+          await markWeeklyNewsflashSent(
+            finding.finding_id
+          );
+        } else {
+          await markDailyReported(
+            finding.finding_id
+          );
+        }
+      }
+
+
+      console.log(
+        '\n✅ Slack confirmó el reporte.'
+      );
+
+      console.table(results);
+
+    } catch (error) {
+      console.error(
+        '\n❌ Error enviando reporte:',
+        error.message
+      );
+    }
   }
+}
 
 
-  // ==================================================
-  // NO ACTION
-  // ==================================================
+// ==================================================
+// MAIN
+// ==================================================
+
+async function runAgent() {
+  const args =
+    new Set(
+      process.argv.slice(2)
+    );
+
+
+  const dryRun =
+    args.has('--dry-run');
+
+
+  const runDaily =
+    args.has('--daily') ||
+    args.has('--all');
+
+
+  const runWeekly =
+    args.has('--weekly') ||
+    args.has('--all');
+
 
   console.log(
-    '\n✅ SIN ACCIÓN INMEDIATA\n'
+    '\n======================================'
+  );
+
+  console.log(
+    ' ITHREAT AI_AGENT'
+  );
+
+  console.log(
+    '======================================'
+  );
+
+  console.log(
+    `Modo: ${
+      dryRun
+        ? 'DRY RUN'
+        : 'ENVÍO REAL'
+    }`
   );
 
 
-  if (
-    noActionFindings.length === 0
-  ) {
-    console.log(
-      'No hay findings en estado NO_ACTION.'
+  const findings =
+    await getOpenFindings();
+
+
+  console.log(
+    `Findings abiertos: ${findings.length}`
+  );
+
+
+  const states = new Map();
+
+  const immediate = [];
+
+
+  // ============================================
+  // DECISION ENGINE
+  // ============================================
+
+  for (const finding of findings) {
+    const state =
+      await getCommunicationState(
+        finding.finding_id
+      );
+
+
+    states.set(
+      String(finding.finding_id),
+      state
     );
-  }
 
 
-  for (
-    const finding
-    of noActionFindings
-  ) {
     const decision =
-      finding.communicationDecision;
+      decideCommunication(
+        finding,
+        state
+      );
 
-    console.log(
-      `${finding.finding_id}` +
-      ` | ${finding.cve_id}` +
-      ` | ${finding.effective_risk}` +
-      ` | ${decision.reason}`
+
+    finding.communicationDecision =
+      decision;
+
+
+    if (
+      IMMEDIATE_TYPES.has(
+        decision.type
+      )
+    ) {
+      immediate.push(finding);
+    }
+
+
+    // El dry-run NO modifica memoria.
+    //
+    // Para P3/P4 sí podemos registrar
+    // el riesgo observado cuando
+    // realmente está corriendo.
+    if (
+      !dryRun &&
+      REPORT_RISKS.has(
+        finding.effective_risk
+      )
+    ) {
+      await updateLastSeenRisk(
+        finding.finding_id,
+        finding.effective_risk
+      );
+    }
+  }
+
+
+  console.log(
+    `Alertas inmediatas pendientes: ${immediate.length}`
+  );
+
+
+  // Siempre revisamos P1/P2.
+  await processImmediate(
+    immediate,
+    dryRun
+  );
+
+
+  // ============================================
+  // DAILY P3 / P4
+  // ============================================
+
+  if (runDaily) {
+    const daily =
+      findings.filter(
+        finding => {
+          if (
+            !REPORT_RISKS.has(
+              finding.effective_risk
+            )
+          ) {
+            return false;
+          }
+
+
+          const state =
+            states.get(
+              String(
+                finding.finding_id
+              )
+            );
+
+
+          return !wasSentToday(
+            state
+              ?.last_daily_reported_at
+          );
+        }
+      );
+
+
+    await processReports(
+      daily,
+      'DAILY_SUMMARY',
+      dryRun
     );
   }
+
+
+  // ============================================
+  // WEEKLY P1 - P4
+  // ============================================
+
+  if (runWeekly) {
+    const weekly =
+      findings.filter(
+        finding => {
+          if (
+            !ALL_RISKS.has(
+              finding.effective_risk
+            )
+          ) {
+            return false;
+          }
+
+
+          const state =
+            states.get(
+              String(
+                finding.finding_id
+              )
+            );
+
+
+          return !wasSentThisWeek(
+            state
+              ?.last_weekly_newsflash_at
+          );
+        }
+      );
+
+
+    await processReports(
+      weekly,
+      'WEEKLY_NEWSFLASH',
+      dryRun
+    );
+  }
+
+
+  if (!runDaily && !runWeekly) {
+    console.log(
+      '\nSolo se ejecutó revisión inmediata.'
+    );
+  }
+
+
+  console.log(
+    '\n======================================'
+  );
+
+  console.log(
+    ' FIN AI_AGENT'
+  );
+
+  console.log(
+    '======================================\n'
+  );
 }
 
 
@@ -438,10 +743,10 @@ async function runAgentPreview() {
 // START
 // ==================================================
 
-runAgentPreview()
-  .catch((error) => {
+runAgent()
+  .catch(error => {
     console.error(
-      '\nAI_AGENT error:'
+      '\nAI_AGENT ERROR:'
     );
 
     console.error(error);

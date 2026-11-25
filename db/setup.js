@@ -24,6 +24,7 @@ const MIGRATIONS = [
   '013_risk_review.sql',
   '014_ai_context.sql',
   '015_communication_state.sql',
+  '017_asset_cia.sql',
 ];
 
 async function apply(client, file) {

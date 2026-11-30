@@ -5,10 +5,18 @@ const { Pool } = require("pg");
 const assetService = require("../db/assetService");
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
+const { rateLimit } = require("express-rate-limit");
 const path = require("path");
 
 const app = express();
 const PORT = 3001;
+const apiRateLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Demasiadas solicitudes. Intenta de nuevo más tarde." },
+});
 
 app.use(cors({
   origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -86,7 +94,7 @@ async function authenticateFirebase(req, res, next) {
 }
 
 // Health check
-app.get("/api/health", async (req, res) => {
+app.get("/api/health", apiRateLimit, async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW() AS database_time");
 
@@ -105,7 +113,7 @@ app.get("/api/health", async (req, res) => {
 });
 
 // Dashboard summary
-app.get("/api/dashboard/summary", async (req, res) => {
+app.get("/api/dashboard/summary", apiRateLimit, async (req, res) => {
   try {
     const [findings, assets, risks] = await Promise.all([
       pool.query(`
@@ -140,7 +148,7 @@ app.get("/api/dashboard/summary", async (req, res) => {
 });
 
 // Risk distribution: final effective stage
-app.get("/api/dashboard/distribution", async (req, res) => {
+app.get("/api/dashboard/distribution", apiRateLimit, async (req, res) => {
   try {
     const result = await pool.query(`
       SELECT level, findings
@@ -166,7 +174,7 @@ app.get("/api/dashboard/distribution", async (req, res) => {
 });
 
 // Before / Now findings table
-app.get("/api/findings", async (req, res) => {
+app.get("/api/findings", apiRateLimit, async (req, res) => {
   try {
     const allFindings = String(req.query.limit || "").toLowerCase() === "all";
     const parsedLimit = Number.parseInt(req.query.limit, 10) || 50;
@@ -223,7 +231,7 @@ app.get("/api/findings", async (req, res) => {
 });
 
 // Full explanation for one finding
-app.get("/api/findings/:id/details", async (req, res) => {
+app.get("/api/findings/:id/details", apiRateLimit, async (req, res) => {
   try {
     const findingId = Number.parseInt(req.params.id, 10);
 
@@ -312,7 +320,7 @@ app.get("/api/findings/:id/details", async (req, res) => {
 });
 
 // Record an immutable SOC review for a finding.
-app.post("/api/findings/:id/review", authenticateFirebase, async (req, res) => {
+app.post("/api/findings/:id/review", apiRateLimit, authenticateFirebase, async (req, res) => {
   const findingId = Number.parseInt(req.params.id, 10);
   const { agrees, comment } = req.body || {};
   const normalizedComment = typeof comment === "string" ? comment.trim() : "";
@@ -374,7 +382,7 @@ app.post("/api/findings/:id/review", authenticateFirebase, async (req, res) => {
 });
 
 // Assets
-app.get("/api/assets", async (req, res) => {
+app.get("/api/assets", apiRateLimit, async (req, res) => {
   try {
     const result = await pool.query(`
       SELECT *
@@ -392,7 +400,7 @@ app.get("/api/assets", async (req, res) => {
 });
 
 // Get CIA configuration of assets
-app.get("/api/assets/cia", authenticateFirebase, async (req, res) => {
+app.get("/api/assets/cia", apiRateLimit, authenticateFirebase, async (req, res) => {
   try {
     const userId = req.user.user_id;
 
@@ -414,7 +422,7 @@ app.get("/api/assets/cia", authenticateFirebase, async (req, res) => {
 });
 
 // Update CIA configuration of an asset
-app.patch("/api/assets/:id/cia", authenticateFirebase, async (req, res) => {
+app.patch("/api/assets/:id/cia", apiRateLimit, authenticateFirebase, async (req, res) => {
   try {
     const userId = req.user.user_id;
     const assetId = Number(req.params.id);

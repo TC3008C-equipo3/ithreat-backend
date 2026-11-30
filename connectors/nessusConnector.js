@@ -1,37 +1,25 @@
 const fs = require('fs');
 const path = require('path');
+const cheerio = require('cheerio');
 
 const REPORT_DIR = path.join(__dirname, '..', 'data', 'nessus');
 const HEADER_RE = /^(\d{3,7}) - (.+)$/;           // "100634 - Redis Server Unprotected by Password Authentication"
 const PROTO_RE = /^(tcp|udp|icmp)\/(\d+)(?:\/(\S+))?/i; // "tcp/6379/redis_server"
 
 // ---------- HTML / texto -> líneas ----------
-function decodeEntities(s) {
-  return s
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
-    .replace(/&amp;/g, '&');
-}
-
-// Acepta el .html que descarga Nessus o el texto copiado del navegador
+// Acepta el .html que descarga Nessus o el texto copiado del navegador.
 function toLines(raw) {
-  let t = raw;
+  let text = raw;
   if (/<(html|body|div|table)\b/i.test(raw)) {
-    t = raw
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[\s\S]*?<\/style>/gi, '')
-      .replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<\/(td|th)>/gi, '\t')
-      .replace(/<\/(div|p|tr|li|h[1-6]|table|pre|section|header|footer|ul|ol|tbody|thead)>/gi, '\n')
-      .replace(/<[^>]+>/g, '');
-    t = decodeEntities(t);
+    const $ = cheerio.load(raw);
+    $('script, style, noscript').remove();
+    $('br').replaceWith('\n');
+    $('td, th').append('\t');
+    $('div, p, tr, li, h1, h2, h3, h4, h5, h6, table, pre, section, header, footer, ul, ol, tbody, thead')
+      .append('\n');
+    text = $.root().text();
   }
-  return t
+  return text
     .replace(/\r/g, '')
     .split('\n')
     .map((l) => l.replace(/[ \t]*\t[ \t]*/g, '\t').trim())

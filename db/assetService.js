@@ -262,7 +262,147 @@ async function updateAsset(assetId, changes, userId) {
   }
 }
 
+
+// Consulta de activos con sus valores CIA y criticidad calculada.
+async function listAssetsCIA(userId) {
+  const client = await pool.connect();
+
+  try {
+    await assertEditor(client, userId);
+
+    const { rows } = await client.query(`
+      SELECT
+        a.asset_id,
+        a.name,
+        a.environment,
+        a.confidentiality,
+        a.integrity,
+        a.availability,
+        a.criticality,
+        CASE
+          WHEN a.confidentiality IS NULL
+            OR a.integrity IS NULL
+            OR a.availability IS NULL THEN NULL
+          WHEN a.confidentiality + a.integrity + a.availability >= 8 THEN 'Critical'
+          WHEN a.confidentiality + a.integrity + a.availability >= 6 THEN 'High'
+          WHEN a.confidentiality + a.integrity + a.availability >= 4 THEN 'Medium'
+          ELSE 'Low'
+        END AS criticality_from_cia
+      FROM context.asset a
+      ORDER BY a.name;
+    `);
+
+    return rows;
+  } finally {
+    client.release();
+  }
+}
+
+// Actualiza CIA y recalcula la criticidad del activo.
+async function updateAssetCIA(assetId, changes, userId) {
+  const client = await pool.connect();
+
+  try {
+    await assertEditor(client, userId);
+
+    const allowed = [
+      'confidentiality',
+      'integrity',
+      'availability'
+    ];
+
+    const entries = Object.entries(changes || {})
+      .filter(([key]) => allowed.includes(key));
+
+    if (!entries.length) {
+      throw new AssetError(
+        'VALIDATION',
+        'Debes proporcionar al menos un valor CIA.'
+      );
+    }
+
+    for (const [key, value] of entries) {
+      if (!Number.isInteger(value) || value < 1 || value > 3) {
+        throw new AssetError(
+          'VALIDATION',
+          `${key} debe ser un número entero entre 1 y 3.`
+        );
+      }
+    }
+
+    return await inTransaction(client, userId, async () => {
+      const current = await client.query(
+        `SELECT asset_id, confidentiality, integrity, availability
+         FROM context.asset
+         WHERE asset_id = $1
+         FOR UPDATE`,
+        [assetId]
+      );
+
+      if (!current.rowCount) {
+        throw new AssetError(
+          'NOT_FOUND',
+          `No existe el activo ${assetId}.`
+        );
+      }
+
+      const values = {
+        confidentiality: current.rows[0].confidentiality,
+        integrity: current.rows[0].integrity,
+        availability: current.rows[0].availability
+      };
+
+      for (const [key, value] of entries) {
+        values[key] = value;
+      }
+
+      const total =
+        values.confidentiality +
+        values.integrity +
+        values.availability;
+
+      // No calcular criticidad hasta que estén completos los tres valores.
+      const criticality =
+        values.confidentiality === null ||
+        values.integrity === null ||
+        values.availability === null
+          ? null
+          : total >= 8 ? 'Critical'
+          : total >= 6 ? 'High'
+          : total >= 4 ? 'Medium'
+          : 'Low';
+
+      const result = await client.query(`
+        UPDATE context.asset
+        SET
+          confidentiality = $2,
+          integrity = $3,
+          availability = $4,
+          criticality = COALESCE($5, criticality)
+        WHERE asset_id = $1
+        RETURNING
+          asset_id,
+          name,
+          confidentiality,
+          integrity,
+          availability,
+          criticality;
+      `, [
+        assetId,
+        values.confidentiality,
+        values.integrity,
+        values.availability,
+        criticality
+      ]);
+
+      return result.rows[0];
+    });
+  } finally {
+    client.release();
+  }
+}
+
 const retireAsset = (assetId, userId) => updateAsset(assetId, { status: 'RETIRED' }, userId);
 const activateAsset = (assetId, userId) => updateAsset(assetId, { status: 'IN_USE' }, userId);
 
-module.exports = { AssetError, listOptions, createAsset, updateAsset, retireAsset, activateAsset };
+module.exports = { AssetError, listOptions, createAsset, updateAsset, retireAsset, activateAsset, listAssetsCIA, updateAssetCIA };

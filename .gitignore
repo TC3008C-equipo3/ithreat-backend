@@ -9,3 +9,4 @@ threatintel.dump
 data/exports/
 
 raw-data/*/*.json
+secrets/
